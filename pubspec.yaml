@@ -1,0 +1,122 @@
+name: sign_lang_game
+description: "A Sign Language Game Flutter project."
+
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.1 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  intl: any
+
+  cupertino_icons: ^1.0.6
+
+  auto_route: 8.0.3
+  equatable: ^2.0.0
+  get_it: #for injection
+  flutter_svg: 2.0.10+1
+  flutter_bloc: ^8.1.6
+  easy_localization: any
+  drift: ^2.9.0
+  sqlite3_flutter_libs: ^0.5.0
+  path_provider: ^2.0.0
+  path: ^1.8.3
+  flutter_rating: ^2.0.2
+
+  camera:
+  flutter_vision: ^1.1.4
+  flutter_tts: ^4.0.2
+  tflite_flutter:
+  tflite_flutter_helper:
+  showcaseview:
+
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: 3.0.2
+  auto_route_generator: 8.0.0
+  flutter_gen_runner: 5.4.0
+  drift_dev: ^2.9.0
+  build_runner:
+
+
+
+
+flutter_gen:
+  output: lib/config/theme/gen
+  line_length: 80
+
+  integrations:
+    flutter_svg: true
+
+  assets:
+    enabled: true
+    outputs:
+      style: dot-delimiter
+      class_name: ProjectAssets
+
+  fonts:
+    enabled: true
+    outputs:
+      class_name: ProjectFontFamily
+
+  colors:
+    enabled: false
+
+
+
+flutter:
+
+  # The following line ensures that the Material Icons font is
+  # included with your application, so that you can use the icons in
+  # the material Icons class.
+  uses-material-design: true
+
+  assets:
+     - assets/
+     - assets/model/
+     - assets/translations/
+     - assets/img/
+     - assets/alphabet/
+     - assets/numbers/
+
+
+
+  fonts:
+    - family: Alexandria
+      fonts:
+        - asset: assets/fonts/alexandria/Alexandria-Regular.ttf
+        - asset: assets/fonts/alexandria/Alexandria-Bold.ttf
+        - asset: assets/fonts/alexandria/Alexandria-SemiBold.ttf
+        - asset: assets/fonts/alexandria/Alexandria-Light.ttf
+        - asset: assets/fonts/alexandria/Alexandria-Thin.ttf
+          style: normal
+
+    - family: ElMessiri
+      fonts:
+        - asset: assets/fonts/el_messiri/ElMessiri-Regular.ttf
+        - asset: assets/fonts/el_messiri/ElMessiri-Bold.ttf
+        - asset: assets/fonts/el_messiri/ElMessiri-SemiBold.ttf
+        - asset: assets/fonts/el_messiri/ElMessiri-Medium.ttf
+        - asset: assets/fonts/el_messiri/ElMessiri-VariableFont_wght.ttf
+          style: normal
+
+    - family: Marhey
+      fonts:
+        - asset: assets/fonts/marhey/Marhey-Regular.ttf
+        - asset: assets/fonts/marhey/Marhey-Bold.ttf
+        - asset: assets/fonts/marhey/Marhey-SemiBold.ttf
+        - asset: assets/fonts/marhey/Marhey-Medium.ttf
+        - asset: assets/fonts/marhey/Marhey-VariableFont_wght.ttf
+          style: normal
+
+
+#     - images/a_dot_ham.jpeg
+

@@ -1,0 +1,31 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+
+class AppText extends StatelessWidget {
+  final double? size;
+  final String? text;
+  final Color color;
+  final bool isBold;
+  final int fontType;
+
+  const AppText({
+    super.key,
+      this.size = 20,
+      this.isBold = false,
+      required this.text,
+      this.color = Colors.black54,
+      this.fontType = 0,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(text ?? '',
+      style: TextStyle(
+          color: color,
+          fontSize: size,
+          fontWeight: isBold ? FontWeight.bold : FontWeight.normal,
+          fontFamily: fontType == 0 ? 'ElMessiri' :( fontType == 1 ? "Alexandria" : "Marhey")
+      ),
+    );
+  }
+}
