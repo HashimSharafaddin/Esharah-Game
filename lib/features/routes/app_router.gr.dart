@@ -75,12 +75,6 @@ abstract class _$AppRouter extends RootStackRouter {
         ),
       );
     },
-    SignMotionRoute.name: (routeData) {
-      return AutoRoutePage<dynamic>(
-        routeData: routeData,
-        child: const SignMotionScreen(),
-      );
-    },
     SplashRoute.name: (routeData) {
       return AutoRoutePage<dynamic>(
         routeData: routeData,
@@ -280,20 +274,6 @@ class QuestionRouteArgs {
   String toString() {
     return 'QuestionRouteArgs{levelId: $levelId, stageId: $stageId, key: $key}';
   }
-}
-
-/// generated route for
-/// [SignMotionScreen]
-class SignMotionRoute extends PageRouteInfo<void> {
-  const SignMotionRoute({List<PageRouteInfo>? children})
-      : super(
-          SignMotionRoute.name,
-          initialChildren: children,
-        );
-
-  static const String name = 'SignMotionRoute';
-
-  static const PageInfo<void> page = PageInfo<void>(name);
 }
 
 /// generated route for

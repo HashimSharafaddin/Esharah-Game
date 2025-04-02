@@ -37,8 +37,6 @@ final class NextLevelIsOpened extends GamingState {
   final bool isOpened;
   const NextLevelIsOpened({required this.isOpened});
 
-  // @override
-  // List<Object> get props => [quizEntity];
 }
 
 

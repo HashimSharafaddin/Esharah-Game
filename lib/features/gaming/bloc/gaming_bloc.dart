@@ -36,7 +36,7 @@ class GamingBloc extends Bloc<GamingEvent, GamingState> {
       }
     }
 
-    if (event is UpdateDoneLearningStageEvent) {
+    if (event is UpdateDoneStageEvent) {
       await updateDoneStageEntity(database, event.entity);
     }
 
@@ -58,7 +58,9 @@ class GamingBloc extends Bloc<GamingEvent, GamingState> {
 
       if(shouldUpdateQuiz){
         double stars = 3 / quizEntity!.questionsCount! ;
-        quizEntity.starsGrade = stars;
+        quizEntity.starsGrade = quizEntity.starsGrade! + stars;
+
+        if(quizEntity.starsGrade! > 3) quizEntity.starsGrade = 3;
         updateQuizStarts(database, quizEntity);
       }
       add(GetQuizQuestionsEvent(stageNo: quizEntity!.stageNo!));

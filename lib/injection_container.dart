@@ -16,15 +16,9 @@ Future<void> init() async {
   AppDatabase db = AppDatabase.instance();
   locator.registerLazySingleton(() => db);
 
-
-
-
-  //
-  locator.registerLazySingleton(    () => MainBloc(    ), );
+  locator.registerLazySingleton(() => MainBloc(), );
 
   locator.registerLazySingleton(() => LevelsBloc(database: locator(),));
   locator.registerLazySingleton(() => GamingBloc(database: locator(),));
-
-
 
 }

@@ -11,11 +11,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-
   intl: any
-
   cupertino_icons: ^1.0.6
-
   auto_route: 8.0.3
   equatable: ^2.0.0
   get_it: #for injection
@@ -29,7 +26,7 @@ dependencies:
   flutter_rating: ^2.0.2
 
   camera:
-  flutter_vision: ^1.1.4
+#  flutter_vision: ^1.1.4
   flutter_tts: ^4.0.2
   tflite_flutter:
   tflite_flutter_helper:
@@ -45,8 +42,6 @@ dev_dependencies:
   flutter_gen_runner: 5.4.0
   drift_dev: ^2.9.0
   build_runner:
-
-
 
 
 flutter_gen:
@@ -73,10 +68,6 @@ flutter_gen:
 
 
 flutter:
-
-  # The following line ensures that the Material Icons font is
-  # included with your application, so that you can use the icons in
-  # the material Icons class.
   uses-material-design: true
 
   assets:
@@ -86,8 +77,6 @@ flutter:
      - assets/img/
      - assets/alphabet/
      - assets/numbers/
-
-
 
   fonts:
     - family: Alexandria
@@ -117,6 +106,4 @@ flutter:
         - asset: assets/fonts/marhey/Marhey-VariableFont_wght.ttf
           style: normal
 
-
-#     - images/a_dot_ham.jpeg
 

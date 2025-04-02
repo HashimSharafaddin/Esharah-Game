@@ -35,9 +35,9 @@ class GetQuizQuestionsEvent extends GamingEvent {
 }
 
 
-class UpdateDoneLearningStageEvent extends GamingEvent {
+class UpdateDoneStageEvent extends GamingEvent {
   final StageEntity entity;
-  const UpdateDoneLearningStageEvent({required this.entity});
+  const UpdateDoneStageEvent({required this.entity});
 }
 
 class UpdateDoneQuestionEvent extends GamingEvent {

@@ -88,18 +88,12 @@ class StageListScreenState extends State<StageListScreen> with SingleTickerProvi
 
 
   GlobalKey _one = GlobalKey();
-  GlobalKey _two = GlobalKey();
-  GlobalKey _three = GlobalKey();
-
-
   String screenTitle = '';
 
   List<StageEntity> stagesList = [];
   LevelEntity? levelEntity;
 
   _pageBody(){
-
-
     return
       BlocConsumer<LevelsBloc , LevelsState>(
         listener: (context, lvlState) async {
@@ -111,11 +105,8 @@ class StageListScreenState extends State<StageListScreen> with SingleTickerProvi
             setState(() {});
             var screenHasOpen = preferences.getBool(stagesOpened) ?? false;
             if(!screenHasOpen){
-              // Timer(const Duration(seconds: 2), () {
-                WidgetsBinding.instance.addPostFrameCallback((_) => ShowCaseWidget.of(context).startShowCase([_one]));
-              // });
+               WidgetsBinding.instance.addPostFrameCallback((_) => ShowCaseWidget.of(context).startShowCase([_one]));
             }
-
           }
         },
         builder: (context, state) {
@@ -127,10 +118,7 @@ class StageListScreenState extends State<StageListScreen> with SingleTickerProvi
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
 
-
                   const SizedBox(height: 5,),
-
-
                   Flexible(
 
                     child: GridView.count(

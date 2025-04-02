@@ -19,6 +19,7 @@ import '../../../../../config/colors.dart';
 import '../../../../../config/constants.dart';
 import '../../../../../config/theme/gen/assets.gen.dart';
 import '../../../../../core/presentation/layers_background_widget.dart';
+import '../../../../../core/presentation/main_button.dart';
 import '../../../../../core/presentation/shapes.dart';
 import 'package:showcaseview/showcaseview.dart';
 
@@ -35,24 +36,14 @@ class LevelsScreen extends StatefulWidget {
 class LevelsScreenState extends State<LevelsScreen> with SingleTickerProviderStateMixin {
 
    SharedPreferences preferences = GetIt.instance();
+   GlobalKey _one = GlobalKey();
 
 
-  @override
+   @override
   void initState()  {
     super.initState();
     BlocProvider.of<LevelsBloc>(context).add(LevelsScreenStarted());
-
-
-
-
-
-
   }
-
-
-   GlobalKey _one = GlobalKey();
-   GlobalKey _two = GlobalKey();
-   GlobalKey _three = GlobalKey();
 
   @override
   Widget build(BuildContext context) {
@@ -70,7 +61,7 @@ class LevelsScreenState extends State<LevelsScreen> with SingleTickerProviderSta
                     const LayersBackgroundWidget(),
                     Container(
                         alignment: Alignment.center,
-                        padding: EdgeInsets.symmetric(horizontal: 10, vertical: 30),
+                        padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
                         width: double.infinity,
                         child: _pageBody()
                     ),
@@ -79,46 +70,31 @@ class LevelsScreenState extends State<LevelsScreen> with SingleTickerProviderSta
             }
             ),
         )
-
       );
-
   }
-
 
 
   List<LevelEntity> levelList = [];
 
   _pageBody(){
-
-
     return
       BlocConsumer<LevelsBloc , LevelsState>(
         listener: (context, lvlState) async {
-
           if (lvlState is LevelsLoadedFromDb) {
-            debugPrint("LevelsLoadedFromDb len : ${lvlState.lvlList.length}");
             levelList.clear();
             levelList.addAll(lvlState.lvlList);
             setState(() {});
-
             var screenHasOpen = preferences.getBool(levelsOpened) ?? false;
-
-            if(!screenHasOpen){
-              // Timer(const Duration(seconds: 1), () {
-                WidgetsBinding.instance.addPostFrameCallback((_) => ShowCaseWidget.of(context).startShowCase([_one, _two, _three]));
-              // });
-            }
-
+            if(!screenHasOpen) WidgetsBinding.instance.addPostFrameCallback((_) => ShowCaseWidget.of(context).startShowCase([_one]));
 
           }
-
         },
         builder: (context, state) {
 
 
           return
             Column(
-                mainAxisAlignment: MainAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
 
@@ -126,16 +102,13 @@ class LevelsScreenState extends State<LevelsScreen> with SingleTickerProviderSta
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       Container(
-                        margin: EdgeInsets.symmetric(horizontal: 20),
+                        margin: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
                         padding: EdgeInsets.all(5),
-                        width: 128, height: 200,
+                        width: 120, height: 190,
                         child: Image.asset(ProjectAssets.img.imgGirlSetting.path),
                       ),
                     ],
                   ),
-
-
-                  SizedBox(height: 5,),
 
 
                   Flexible(
@@ -204,6 +177,39 @@ class LevelsScreenState extends State<LevelsScreen> with SingleTickerProviderSta
 
                     ),
                   ),
+
+
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Container(
+                        margin: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+                        padding: EdgeInsets.all(5),
+                        width: 171, height: 130,
+                        child: Image.asset(ProjectAssets.img.icKidSplash.path),
+                      ),
+                    ],
+                  ),
+
+
+                  Positioned(
+                    bottom: 0,
+                    child: Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+                        child:
+                        MainButton(
+                          text: 'خروج',
+                          color: Colors.redAccent,
+                          borderColor: Colors.indigo,
+                          suffixWidget: Icon(Icons.logout,  size: 30, color: Colors.white,),
+                          onTap: () {
+                            context.router.popUntilRouteWithName('LevelsRoute');
+                          },
+                        )
+                    ),
+                  ),
+
                 ]
             );
         },
@@ -216,7 +222,7 @@ class LevelsScreenState extends State<LevelsScreen> with SingleTickerProviderSta
   _levelWidget(LevelEntity entity){
     return
         Container(
-          padding: const EdgeInsets.all(10),
+          padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
               color: entity.isOpenFlag == 0 ? colorGreyLight :
@@ -226,18 +232,17 @@ class LevelsScreenState extends State<LevelsScreen> with SingleTickerProviderSta
           margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
           width: double.infinity,
           child:
-              InkWell(
-                onTap: () {
-                  if(entity.isOpenFlag == 1){ context.pushRoute(StageListRoute(levelId: entity.id!)); }
-                },
+          InkWell(
+            onTap: () {
+              if(entity.isOpenFlag == 1){ context.pushRoute(StageListRoute(levelId: entity.id!)); }
+              },
 
-                child:
-                Column(
+            child:
+            Column(
+              children: [
+                Row(
                   children: [
-                    Row(
-                      children: [
-
-                        Stack(
+                    Stack(
                           children: [
 
                             Container(

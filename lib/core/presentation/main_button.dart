@@ -13,8 +13,6 @@ class MainButton extends StatelessWidget {
   final Color? borderColor;
   final Widget? suffixWidget;
 
-
-
   MainButton({
     super.key,
     this.text = '',

@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:camera/camera.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_tts/flutter_tts.dart';
-import 'package:flutter_vision/flutter_vision.dart';
+// import 'package:flutter_vision/flutter_vision.dart';
 import 'package:sign_lang_game/core/data/entities/questions.dart';
 import 'package:tflite_flutter/tflite_flutter.dart';
 import 'package:image/image.dart' as img;
@@ -19,6 +19,7 @@ import '../../../../../../config/app_dimensions.dart';
 import '../../../../../../config/strings.dart';
 import 'dart:io';
 
+import '../../../../../../config/theme/gen/assets.gen.dart';
 import '../../../../../../core/presentation/app_texts.dart';
 import '../../../../bloc/gaming_bloc.dart';
 
@@ -107,7 +108,7 @@ class _VideoCameraScreenState extends State<VideoCameraScreen> {
 
     if (_interpreter != null) {
       _cameraController.startImageStream((CameraImage image) {
-        if (!_isDetecting) {
+        if (!_isDetecting && !correctAnswerDetected) {
           // _isDetecting = true;
           _runModelOnFrame(image);
         }
@@ -214,6 +215,9 @@ class _VideoCameraScreenState extends State<VideoCameraScreen> {
                 }),
               ),
             ),
+
+            correctAnswerDetected ? _correctDetectionWidget() : Container()
+
           ],
         ),
       ),
@@ -258,13 +262,32 @@ class _VideoCameraScreenState extends State<VideoCameraScreen> {
 
   }
 
-
-
   _showHideHint(){
     setState(() {hintImageShow = true;});
     Timer(const Duration(seconds: 3), () {
       setState(() { hintImageShow = false;});
     });
+  }
+/////////////////////////////////////////////////
+
+  _correctDetectionWidget(){
+    return
+      SafeArea(
+        child: Container(
+          width: AppDimensions.getWidth(context, 100),
+          height: AppDimensions.getHeight(context, 100),
+          color: Colors.grey.withOpacity(0.3),
+          child:
+          Center(
+            child: Container(
+                margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
+                width: AppDimensions.getWidth(context, 70),
+                height: AppDimensions.getWidth(context, 80),
+                child: Image.asset(ProjectAssets.img.imgRight.path,height: 25, width: 25,)
+            ),
+          ),
+        ),
+      ) ;
   }
 
 
@@ -304,7 +327,7 @@ class _VideoCameraScreenState extends State<VideoCameraScreen> {
       return imageAsList;
     }
     catch (e) {
-      print("❌ Error in preprocessing image: $e");
+      debugPrint("Error in preprocessing image: $e");
       return Float32List(0);
     }
   }
@@ -365,12 +388,22 @@ class _VideoCameraScreenState extends State<VideoCameraScreen> {
     return detections;
   }
 
+
+///////////////////////////////////////////////////////
+
+  bool correctAnswerDetected = false;
+
   _checkCorrectValue(String detectedLabel){
     if(detectedLabel.trim()==widget.questionEntity.correctValue!.trim()){
-      debugPrint("✅ Correct Answer $detectedLabel");
-      widget.questionEntity.starsGrade = 1;
-      BlocProvider.of<GamingBloc>(context).add(SignMotionSuccessEvent(entity: widget.questionEntity));
-      context.router.popUntilRouteWithName('PlayingRoute');
+      correctAnswerDetected = true;
+      setState(() {});
+      Timer(const Duration(milliseconds: 1500), () {
+        debugPrint("✅ Correct Answer $detectedLabel");
+        widget.questionEntity.starsGrade = 1;
+        BlocProvider.of<GamingBloc>(context).add(SignMotionSuccessEvent(entity: widget.questionEntity));
+        context.router.popUntilRouteWithName('PlayingRoute');
+      });
+
     }
   }
 

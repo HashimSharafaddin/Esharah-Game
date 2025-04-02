@@ -206,8 +206,6 @@ class LearningScreenState extends State<LearningScreen> with SingleTickerProvide
                     ),
                   ),
                   )
-
-
                 ]
             );
         },
@@ -222,7 +220,7 @@ class LearningScreenState extends State<LearningScreen> with SingleTickerProvide
 
     currentStage!.isDoneFlag = 1;
     currentStage!.starsGrade = 1;
-    BlocProvider.of<GamingBloc>(context).add(UpdateDoneLearningStageEvent(entity: currentStage!));
+    BlocProvider.of<GamingBloc>(context).add(UpdateDoneStageEvent(entity: currentStage!));
 
     if(nextStageNo!= 6 && nextStageNo != 12 &&
        nextStageNo != 18 && nextStageNo != 25 &&

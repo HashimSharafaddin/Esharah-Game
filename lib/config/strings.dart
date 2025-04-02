@@ -24,6 +24,10 @@ class Strings {
   static String tryLbl = "try";
   static String openCam = "open_cam";
   static String clickHere = "click_here";
+  static String lblWhatSign = "lblWhatSign";
+  static String lblMakeTheSign = "lblMakeTheSign";
+
+
 
   static String welcomeBack = "welcome";
   static String ok = "ok";

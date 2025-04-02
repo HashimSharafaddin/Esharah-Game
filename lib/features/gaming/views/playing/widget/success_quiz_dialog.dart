@@ -11,13 +11,9 @@ import '../../../../../core/presentation/main_button.dart';
 
 class SuccessQuizDialog extends StatefulWidget {
 
-
   final StageEntity entity;
   final VoidCallback onNextClick;
-
-
   const SuccessQuizDialog({required this.entity, required this.onNextClick, super.key});
-
   @override
   SuccessQuizDialogState createState() => SuccessQuizDialogState();
 }
@@ -44,20 +40,15 @@ class SuccessQuizDialogState extends State<SuccessQuizDialog> {
                       width: AppDimensions.getWidth(context, 70),
                       height: AppDimensions.getWidth(context, 80),
                       child: Image.asset(ProjectAssets.img.imgRight.path,height: 25, width: 25,)
-              ),
+                  ),
 
-
-
-
-                  // Expanded(
-                  //   child:
-                    StarRating(
+                  StarRating(
                       size: 50,
                       allowHalfRating: true,
                       rating: widget.entity.starsGrade!,
                       starCount: 3,
                     ),
-                  // ),
+
 
 
                   SizedBox(height: 30),
@@ -68,21 +59,15 @@ class SuccessQuizDialogState extends State<SuccessQuizDialog> {
                       MainButton(
                         text: Strings.next.tr(),
                         color: colorButton,
+                        borderColor: Colors.indigo,
                         suffixWidget: Icon(Icons.navigate_next,  size: 30, color: Colors.white,),
                         onTap: widget.onNextClick,
                       )
-
                    ),
-
-
                 ],
               )
           )
       );
   }
-
-
-
-
 }
 

@@ -5,7 +5,7 @@ import '../../core/data/entities/questions.dart';
 import '../gaming/views/learning/learning_screen.dart';
 import '../gaming/views/playing/playingScrn/playing_screen.dart';
 import '../gaming/views/playing/questionsWithOp/question_screen.dart';
-import '../gaming/views/playing/signMotionScrn/screen/sign_motion_screen.dart';
+
 import '../gaming/views/playing/signMotionScrn/screen/video_camera_screen.dart';
 import '../levels/views/levelsScreen/screen/levels_screen.dart';
 import '../levels/views/stagesScreen/screen/stages_screen.dart';
@@ -79,17 +79,6 @@ class AppRouter extends _$AppRouter {
       path: '/learn',
       page: LearningRoute.page,
       keepHistory: false,
-      barrierDismissible: false,
-      durationInMilliseconds: 700,
-      reverseDurationInMilliseconds: 500,
-      transitionsBuilder: TransitionsBuilders.slideLeftWithFade,
-    ),
-
-    CustomRoute(
-      initial: false,
-      path: '/signMotion',
-      page: SignMotionRoute.page,
-      keepHistory: true,
       barrierDismissible: false,
       durationInMilliseconds: 700,
       reverseDurationInMilliseconds: 500,

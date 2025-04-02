@@ -70,8 +70,6 @@ class PlayingScreenState extends State<PlayingScreen> with SingleTickerProviderS
           body:
           ShowCaseWidget(builder: (context) {
             return
-
-
               SafeArea(
                   child:
                   Stack(
@@ -223,10 +221,10 @@ class PlayingScreenState extends State<PlayingScreen> with SingleTickerProviderS
        padding: const EdgeInsets.symmetric(horizontal: 5),
        child: Container(
          height: isSelected ?20 :15,
-         width: isSelected ?20 :15,
+         width: isSelected  ?20 :15,
          decoration: BoxDecoration(
            borderRadius: BorderRadius.circular(15),
-           color: isSelected ? Colors.deepOrange : (isDone? Colors.green : textColor2),
+           color: isSelected ? colorButton : (isDone? Colors.green : textColor2),
          ),
        ),
      );
@@ -256,7 +254,7 @@ class PlayingScreenState extends State<PlayingScreen> with SingleTickerProviderS
          BlocProvider.of<GamingBloc>(context).add(UpdateDoneQuizEvent(entity: qEntity));
 
          currentStage!.starsGrade = 3;
-         BlocProvider.of<GamingBloc>(context).add(UpdateDoneLearningStageEvent(entity: currentStage!));
+         BlocProvider.of<GamingBloc>(context).add(UpdateDoneStageEvent(entity: currentStage!));
 
          if(currentStage!.isLastStage!) BlocProvider.of<GamingBloc>(context).add(UpdateNextLevelEvent(currentLevelId: currentStage!.levelId!));
          BlocProvider.of<LevelsBloc>(context).add(LevelsScreenStarted());
@@ -286,6 +284,6 @@ class PlayingScreenState extends State<PlayingScreen> with SingleTickerProviderS
 
 
    _openMotionCamera(){
-     context.pushRoute(SignMotionRoute());
+
    }
 }

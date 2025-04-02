@@ -84,64 +84,75 @@ List<StageEntity> generateStagesList(){
     StageEntity(levelId: 2, stageNo: 112, stageType: quizStageType, isLastStage: true ),
 
     // third level
-    StageEntity(levelId: 3, stageNo: 201, stageImg: "aa",  stageType: learningStageType),
-    StageEntity(levelId: 3, stageNo: 202, stageImg: "aa",  stageType: learningStageType),
-    StageEntity(levelId: 3, stageNo: 203, stageImg: "aa",  stageType: learningStageType),
-    StageEntity(levelId: 3, stageNo: 204, stageImg: "aa",  stageType: learningStageType),
+    StageEntity(levelId: 3, stageNo: 201, stageType: learningStageType),
+    StageEntity(levelId: 3, stageNo: 202, stageType: learningStageType),
+    StageEntity(levelId: 3, stageNo: 203, stageType: learningStageType),
+    StageEntity(levelId: 3, stageNo: 204, stageType: learningStageType),
+    StageEntity(levelId: 3, stageNo: 205, stageType: learningStageType),
   ];
 }
 
  List<LearningEntity> generateLearningList(){
   return [
-    LearningEntity(stageNo: 1, learningName: 'أ', learningValue: 'أ',  learningDesc : "حرف الألف",  learningImg: "assets/alphabet/alpha_1.png",  signLangImg: "aa",starsGrade: 0, ),
-    LearningEntity(stageNo: 2, learningName: 'ب', learningValue: 'ب',  learningDesc : "حرف الباء", learningImg: "assets/alphabet/alpha_2.png", signLangImg: "aa",starsGrade: 0, ),
-    LearningEntity(stageNo: 3, learningName: 'ت', learningValue: 'ت',  learningDesc : "حرف التاء", learningImg: "assets/alphabet/alpha_3.png", signLangImg: "aa",starsGrade: 0, ),
-    LearningEntity(stageNo: 4, learningName: 'ث', learningValue: 'ث',  learningDesc : "حرف الثاء", learningImg: "assets/alphabet/alpha_4.png", signLangImg: "aa",starsGrade: 0, ),
-    LearningEntity(stageNo: 5, learningName: 'ج', learningValue: 'ج',  learningDesc : "حرف الجيم", learningImg: "assets/alphabet/alpha_5.png", signLangImg: "aa",starsGrade: 0, ),
+    LearningEntity(stageNo: 1, learningName: 'أ', learningValue: 'أ',  learningDesc : "حرف الألف",  learningImg: "assets/alphabet/alpha_1.png", ),
+    LearningEntity(stageNo: 2, learningName: 'ب', learningValue: 'ب',  learningDesc : "حرف الباء", learningImg: "assets/alphabet/alpha_2.png", ),
+    LearningEntity(stageNo: 3, learningName: 'ت', learningValue: 'ت',  learningDesc : "حرف التاء", learningImg: "assets/alphabet/alpha_3.png", ),
+    LearningEntity(stageNo: 4, learningName: 'ث', learningValue: 'ث',  learningDesc : "حرف الثاء", learningImg: "assets/alphabet/alpha_4.png", ),
+    LearningEntity(stageNo: 5, learningName: 'ج', learningValue: 'ج',  learningDesc : "حرف الجيم", learningImg: "assets/alphabet/alpha_5.png", ),
     // quiz 6
-    LearningEntity(stageNo: 7, learningName: 'ح', learningValue: 'ح',  learningDesc : "حرف الحاء",  learningImg: "assets/alphabet/alpha_6.png", signLangImg: "aa",starsGrade: 0, ),
-    LearningEntity(stageNo: 8, learningName: 'خ', learningValue: 'خ',  learningDesc : "حرف الخاء",  learningImg: "assets/alphabet/alpha_7.png", signLangImg: "aa",starsGrade: 0, ),
-    LearningEntity(stageNo: 9,  learningName: 'د', learningValue: 'د', learningDesc: "حرف الدال",   learningImg: "assets/alphabet/alpha_8.png", signLangImg: "aa",starsGrade: 0, ),
-    LearningEntity(stageNo: 10, learningName: 'ذ', learningValue: 'ذ', learningDesc: "حرف الذال",   learningImg: "assets/alphabet/alpha_9.png", signLangImg: "aa",starsGrade: 0, ),
-    LearningEntity(stageNo: 11, learningName: 'ر', learningValue: 'ر', learningDesc: "حرف الراء",   learningImg: "assets/alphabet/alpha_10.png", signLangImg: "aa",starsGrade: 0, ),
+    LearningEntity(stageNo: 7, learningName: 'ح', learningValue: 'ح',  learningDesc : "حرف الحاء",  learningImg: "assets/alphabet/alpha_6.png", ),
+    LearningEntity(stageNo: 8, learningName: 'خ', learningValue: 'خ',  learningDesc : "حرف الخاء",  learningImg: "assets/alphabet/alpha_7.png", ),
+    LearningEntity(stageNo: 9,  learningName: 'د', learningValue: 'د', learningDesc: "حرف الدال",   learningImg: "assets/alphabet/alpha_8.png", ),
+    LearningEntity(stageNo: 10, learningName: 'ذ', learningValue: 'ذ', learningDesc: "حرف الذال",   learningImg: "assets/alphabet/alpha_9.png", ),
+    LearningEntity(stageNo: 11, learningName: 'ر', learningValue: 'ر', learningDesc: "حرف الراء",   learningImg: "assets/alphabet/alpha_10.png",),
     // quiz 12
-    LearningEntity(stageNo: 13, learningName: 'ز', learningValue: 'ز', learningDesc: "حرف الزين",   learningImg: "assets/alphabet/alpha_11.png", signLangImg: "aa",starsGrade: 0, ),
-    LearningEntity(stageNo: 14, learningName: 'س', learningValue: 'س', learningDesc: "حرف السين",   learningImg: "assets/alphabet/alpha_12.png", signLangImg: "aa",starsGrade: 0, ),
-    LearningEntity(stageNo: 15, learningName: 'ش', learningValue: 'ش', learningDesc: "حرف الشين",   learningImg: "assets/alphabet/alpha_13.png", signLangImg: "aa",starsGrade: 0, ),
-    LearningEntity(stageNo: 16, learningName: 'ص', learningValue: 'ص', learningDesc: "حرف الصاد",   learningImg: "assets/alphabet/alpha_14.png", signLangImg: "aa",starsGrade: 0, ),
-    LearningEntity(stageNo: 17, learningName: 'ض', learningValue: 'ض', learningDesc: "حرف الضاد",   learningImg: "assets/alphabet/alpha_15.png", signLangImg: "aa",starsGrade: 0, ),
+    LearningEntity(stageNo: 13, learningName: 'ز', learningValue: 'ز', learningDesc: "حرف الزين",   learningImg: "assets/alphabet/alpha_11.png", ),
+    LearningEntity(stageNo: 14, learningName: 'س', learningValue: 'س', learningDesc: "حرف السين",   learningImg: "assets/alphabet/alpha_12.png", ),
+    LearningEntity(stageNo: 15, learningName: 'ش', learningValue: 'ش', learningDesc: "حرف الشين",   learningImg: "assets/alphabet/alpha_13.png", ),
+    LearningEntity(stageNo: 16, learningName: 'ص', learningValue: 'ص', learningDesc: "حرف الصاد",   learningImg: "assets/alphabet/alpha_14.png", ),
+    LearningEntity(stageNo: 17, learningName: 'ض', learningValue: 'ض', learningDesc: "حرف الضاد",   learningImg: "assets/alphabet/alpha_15.png", ),
     // quiz 18
-    LearningEntity(stageNo: 19, learningName: 'ط', learningValue: 'ط', learningDesc: "حرف الطاء",   learningImg: "assets/alphabet/alpha_16.png", signLangImg: "aa" ),
-    LearningEntity(stageNo: 20, learningName: 'ظ', learningValue: 'ظ', learningDesc: "حرف الظاء",   learningImg: "assets/alphabet/alpha_17.png", signLangImg: "aa" ),
-    LearningEntity(stageNo: 21, learningName: 'ع', learningValue: 'ع', learningDesc: "حرف العين",   learningImg: "assets/alphabet/alpha_18.png", signLangImg: "aa" ),
-    LearningEntity(stageNo: 22, learningName: 'غ', learningValue: 'غ', learningDesc: "حرف الغين",   learningImg: "assets/alphabet/alpha_19.png", signLangImg: "aa" ),
-    LearningEntity(stageNo: 23, learningName: 'ف', learningValue: 'ف', learningDesc: "حرف الفاء",   learningImg: "assets/alphabet/alpha_20.png", signLangImg: "aa" ),
-    LearningEntity(stageNo: 24, learningName: 'ق', learningValue: 'ق', learningDesc: "حرف القاف",   learningImg: "assets/alphabet/alpha_21.png", signLangImg: "aa" ),
+    LearningEntity(stageNo: 19, learningName: 'ط', learningValue: 'ط', learningDesc: "حرف الطاء",   learningImg: "assets/alphabet/alpha_16.png", ),
+    LearningEntity(stageNo: 20, learningName: 'ظ', learningValue: 'ظ', learningDesc: "حرف الظاء",   learningImg: "assets/alphabet/alpha_17.png", ),
+    LearningEntity(stageNo: 21, learningName: 'ع', learningValue: 'ع', learningDesc: "حرف العين",   learningImg: "assets/alphabet/alpha_18.png", ),
+    LearningEntity(stageNo: 22, learningName: 'غ', learningValue: 'غ', learningDesc: "حرف الغين",   learningImg: "assets/alphabet/alpha_19.png", ),
+    LearningEntity(stageNo: 23, learningName: 'ف', learningValue: 'ف', learningDesc: "حرف الفاء",   learningImg: "assets/alphabet/alpha_20.png", ),
+    LearningEntity(stageNo: 24, learningName: 'ق', learningValue: 'ق', learningDesc: "حرف القاف",   learningImg: "assets/alphabet/alpha_21.png", ),
     // quiz 25
-    LearningEntity(stageNo: 26, learningName: 'ك', learningValue: 'ك', learningDesc: "حرف الكاف",   learningImg: "assets/alphabet/alpha_22.png", signLangImg: "aa" ),
-    LearningEntity(stageNo: 27, learningName: 'ل', learningValue: 'ل', learningDesc: "حرف اللام",    learningImg: "assets/alphabet/alpha_23.png", signLangImg: "aa" ),
-    LearningEntity(stageNo: 28, learningName: 'م', learningValue: 'م', learningDesc: "حرف الميم",   learningImg: "assets/alphabet/alpha_24.png", signLangImg: "aa" ),
-    LearningEntity(stageNo: 29, learningName: 'ن', learningValue: 'ن', learningDesc: "حرف النون",   learningImg: "assets/alphabet/alpha_25.png", signLangImg: "aa" ),
+    LearningEntity(stageNo: 26, learningName: 'ك', learningValue: 'ك', learningDesc: "حرف الكاف",   learningImg: "assets/alphabet/alpha_22.png",   ),
+    LearningEntity(stageNo: 27, learningName: 'ل', learningValue: 'ل', learningDesc: "حرف اللام",    learningImg: "assets/alphabet/alpha_23.png",   ),
+    LearningEntity(stageNo: 28, learningName: 'م', learningValue: 'م', learningDesc: "حرف الميم",   learningImg: "assets/alphabet/alpha_24.png",   ),
+    LearningEntity(stageNo: 29, learningName: 'ن', learningValue: 'ن', learningDesc: "حرف النون",   learningImg: "assets/alphabet/alpha_25.png",   ),
     // quiz 30
-    LearningEntity(stageNo: 31, learningName: 'ه', learningValue: 'ه', learningDesc: "حرف الهاء",   learningImg: "assets/alphabet/alpha_26.png", signLangImg: "aa" ),
-    LearningEntity(stageNo: 32, learningName: 'و', learningValue: 'و', learningDesc: "حرف الواو",   learningImg: "assets/alphabet/alpha_27.png", signLangImg: "aa" ),
-    LearningEntity(stageNo: 33, learningName: 'ي', learningValue: 'ي', learningDesc: "حرف الياء",   learningImg: "assets/alphabet/alpha_28.png", signLangImg: "aa" ),
-    LearningEntity(stageNo: 34, learningName: 'ة', learningValue: 'ة', learningDesc: "التاء المربوطة",   learningImg: "assets/alphabet/alpha_29.png", signLangImg: "aa" ),
-    LearningEntity(stageNo: 35, learningName: 'لا', learningValue: 'لا', learningDesc: "حرف لا",   learningImg: "assets/alphabet/alpha_30.png", signLangImg: "aa" ),
+    LearningEntity(stageNo: 31, learningName: 'ه', learningValue: 'ه', learningDesc: "حرف الهاء",      learningImg: "assets/alphabet/alpha_26.png",   ),
+    LearningEntity(stageNo: 32, learningName: 'و', learningValue: 'و', learningDesc: "حرف الواو",      learningImg: "assets/alphabet/alpha_27.png",   ),
+    LearningEntity(stageNo: 33, learningName: 'ي', learningValue: 'ي', learningDesc: "حرف الياء",      learningImg: "assets/alphabet/alpha_28.png",   ),
+    LearningEntity(stageNo: 34, learningName: 'ة', learningValue: 'ة', learningDesc: "التاء المربوطة", learningImg: "assets/alphabet/alpha_29.png",  ),
+    LearningEntity(stageNo: 35, learningName: 'لا', learningValue: 'لا', learningDesc: "حرف لا",          learningImg: "assets/alphabet/alpha_30.png",   ),
+    // LearningEntity(stageNo: 36, learningName: 'ال', learningValue: 'ال', learningDesc: "ال التعريف",          learningImg: "assets/alphabet/alpha_30.png",   ),
     // quiz 36
 
   //  Second Level
-    LearningEntity(stageNo: 101, learningName: '1', learningValue: '1', learningDesc: "رقم 1",   learningImg: "assets/alphabet/alpha_30.png", signLangImg: "aa" ),
-    LearningEntity(stageNo: 102, learningName: '2', learningValue: '1', learningDesc: "رقم 2",   learningImg: "assets/alphabet/alpha_30.png", signLangImg: "aa" ),
-    LearningEntity(stageNo: 103, learningName: '3', learningValue: '1', learningDesc: "رقم 3",   learningImg: "assets/alphabet/alpha_30.png", signLangImg: "aa" ),
-    LearningEntity(stageNo: 104, learningName: '4', learningValue: '1', learningDesc: "رقم 4",   learningImg: "assets/alphabet/alpha_30.png", signLangImg: "aa" ),
-    LearningEntity(stageNo: 105, learningName: '5', learningValue: '1', learningDesc: "رقم 5",   learningImg: "assets/alphabet/alpha_30.png", signLangImg: "aa" ),
+    LearningEntity(stageNo: 101, learningName: '1', learningValue: '1', learningDesc: "رقم 1",   learningImg: "assets/alphabet/alpha_30.png",),
+    LearningEntity(stageNo: 102, learningName: '2', learningValue: '2', learningDesc: "رقم 2",   learningImg: "assets/alphabet/alpha_30.png",),
+    LearningEntity(stageNo: 103, learningName: '3', learningValue: '3', learningDesc: "رقم 3",   learningImg: "assets/alphabet/alpha_30.png",),
+    LearningEntity(stageNo: 104, learningName: '4', learningValue: '4', learningDesc: "رقم 4",   learningImg: "assets/alphabet/alpha_30.png",),
+    LearningEntity(stageNo: 105, learningName: '5', learningValue: '5', learningDesc: "رقم 5",   learningImg: "assets/alphabet/alpha_30.png",),
     // quiz 106
-    LearningEntity(stageNo: 107, learningName: '6', learningValue: '1', learningDesc: "رقم 6",   learningImg: "assets/alphabet/alpha_30.png", signLangImg: "aa" ),
-    LearningEntity(stageNo: 108, learningName: '7', learningValue: '1', learningDesc: "رقم 7",   learningImg: "assets/alphabet/alpha_30.png", signLangImg: "aa" ),
-    LearningEntity(stageNo: 109, learningName: '8', learningValue: '1', learningDesc: "رقم 8",   learningImg: "assets/alphabet/alpha_30.png", signLangImg: "aa" ),
-    LearningEntity(stageNo: 110, learningName: '9', learningValue: '1', learningDesc: "رقم 9",   learningImg: "assets/alphabet/alpha_30.png", signLangImg: "aa" ),
-    LearningEntity(stageNo: 111, learningName: '10', learningValue: '1', learningDesc:"رقم 10",   learningImg: "assets/alphabet/alpha_30.png", signLangImg: "aa" ),
+    LearningEntity(stageNo: 107, learningName: '6', learningValue: '6', learningDesc: "رقم 6",   learningImg: "assets/alphabet/alpha_30.png", ),
+    LearningEntity(stageNo: 108, learningName: '7', learningValue: '7', learningDesc: "رقم 7",   learningImg: "assets/alphabet/alpha_30.png", ),
+    LearningEntity(stageNo: 109, learningName: '8', learningValue: '8', learningDesc: "رقم 8",   learningImg: "assets/alphabet/alpha_30.png", ),
+    LearningEntity(stageNo: 110, learningName: '9', learningValue: '9', learningDesc: "رقم 9",   learningImg: "assets/alphabet/alpha_30.png", ),
+    LearningEntity(stageNo: 111, learningName: '10', learningValue:'10', learningDesc:"رقم 10",   learningImg: "assets/alphabet/alpha_30.png"  ),
+
+  //  Third Level
+    LearningEntity(stageNo: 201, learningName: 'Word1', learningValue: 'Word1', learningDesc: 'Word1',   learningImg: "assets/alphabet/alpha_30.png",),
+    LearningEntity(stageNo: 202, learningName: 'Word2', learningValue: 'Word2', learningDesc: 'Word2',   learningImg: "assets/alphabet/alpha_30.png",),
+    LearningEntity(stageNo: 203, learningName: 'Word3', learningValue: 'Word3', learningDesc: 'Word3',   learningImg: "assets/alphabet/alpha_30.png",),
+    LearningEntity(stageNo: 204, learningName: 'Word4', learningValue: 'Word4', learningDesc: 'Word4',   learningImg: "assets/alphabet/alpha_30.png",),
+    LearningEntity(stageNo: 205, learningName: 'Word5', learningValue: 'Word5', learningDesc: 'Word5',   learningImg: "assets/alphabet/alpha_30.png",),
+    // quiz 206
+
 
   ];
 }
@@ -166,7 +177,6 @@ List<QuizEntity> generateQuizList() {
                 QuestionOptionsEntity(questionNo: 101, optionType: labelOption,  optionImg: "assets/alphabet/alpha_3.png",  optionValue: "ت",   ),
                 QuestionOptionsEntity(questionNo: 101,  optionType:  labelOption, optionImg: "assets/alphabet/alpha_5.png", optionValue: "ج", ),
                 QuestionOptionsEntity(questionNo: 101,  optionType:  labelOption, optionImg: "assets/alphabet/alpha_2.png", optionValue: "ب", ),
-                // QuestionOptionsEntity(questionNo: 101,  optionType:  labelOption, optionImg: "assets/alphabet/alpha_1.png", optionValue: "أ", ),
               ]
           ),
 
@@ -299,7 +309,6 @@ List<QuizEntity> generateQuizList() {
               ]
           ),
 
-
           QuestionEntity(
               questionNo: 402,
               quizNo : 4,
@@ -309,8 +318,6 @@ List<QuizEntity> generateQuizList() {
               questionType: signMotionQuestionType1,
               optionsList: []
           ),
-
-
 
           QuestionEntity(
               questionNo: 403,

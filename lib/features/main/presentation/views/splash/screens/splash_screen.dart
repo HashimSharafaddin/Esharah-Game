@@ -63,7 +63,7 @@ class SplashScreenState extends State<SplashScreen> with SingleTickerProviderSta
                     child:
 
                     Container(
-                      padding: EdgeInsets.all(AppDimensions.getWidth(context, 10)),
+                      padding: EdgeInsets.all(AppDimensions.getWidth(context, 15)),
                       width: AppDimensions.getWidth(context, 100),
                       // height: AppDimensions.getWidth(context, 80),
                       color: colorPrimary,

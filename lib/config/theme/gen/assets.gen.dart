@@ -185,6 +185,10 @@ class $AssetsImgGen {
   AssetGenImage get guidArrow3 =>
       const AssetGenImage('assets/img/guidArrow3.png');
 
+  /// File path: assets/img/icKidSplash.png
+  AssetGenImage get icKidSplash =>
+      const AssetGenImage('assets/img/icKidSplash.png');
+
   /// File path: assets/img/ic_lock.png
   AssetGenImage get icLock => const AssetGenImage('assets/img/ic_lock.png');
 
@@ -196,9 +200,17 @@ class $AssetsImgGen {
   AssetGenImage get imgGirlSetting =>
       const AssetGenImage('assets/img/imgGirlSetting.png');
 
+  /// File path: assets/img/imgKidSelfie.png
+  AssetGenImage get imgKidSelfie =>
+      const AssetGenImage('assets/img/imgKidSelfie.png');
+
   /// File path: assets/img/imgKidSplash.png
   AssetGenImage get imgKidSplash =>
       const AssetGenImage('assets/img/imgKidSplash.png');
+
+  /// File path: assets/img/imgKidThink.png
+  AssetGenImage get imgKidThink =>
+      const AssetGenImage('assets/img/imgKidThink.png');
 
   /// File path: assets/img/imgNumbers.png
   AssetGenImage get imgNumbers =>
@@ -216,26 +228,24 @@ class $AssetsImgGen {
   /// File path: assets/img/kid_hi.png
   AssetGenImage get kidHi => const AssetGenImage('assets/img/kid_hi.png');
 
-  /// File path: assets/img/studentKids.png
-  AssetGenImage get studentKids =>
-      const AssetGenImage('assets/img/studentKids.png');
-
   /// List of all assets
   List<AssetGenImage> get values => [
         appLogo,
         guidArrow1,
         guidArrow2,
         guidArrow3,
+        icKidSplash,
         icLock,
         imgAlphabet,
         imgGirlSetting,
+        imgKidSelfie,
         imgKidSplash,
+        imgKidThink,
         imgNumbers,
         imgRight,
         imgWrong,
         imgHi,
-        kidHi,
-        studentKids
+        kidHi
       ];
 }
 
@@ -249,11 +259,8 @@ class $AssetsModelGen {
   /// File path: assets/model/labels.txt
   String get labels => 'assets/model/labels.txt';
 
-  /// File path: assets/model/labels2.txt
-  String get labels2 => 'assets/model/labels2.txt';
-
   /// List of all assets
-  List<String> get values => [arabicSignLanguageModel, labels, labels2];
+  List<String> get values => [arabicSignLanguageModel, labels];
 }
 
 class $AssetsTranslationsGen {

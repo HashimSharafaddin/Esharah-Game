@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating/flutter_rating.dart';
@@ -10,12 +11,7 @@ import '../../../../../core/presentation/main_button.dart';
 
 
 class WrongAnswerDialog extends StatefulWidget {
-
-
-
   final VoidCallback onRetryClick;
-
-
   const WrongAnswerDialog({required this.onRetryClick, super.key});
 
   @override
@@ -44,21 +40,14 @@ class WrongAnswerDialogState extends State<WrongAnswerDialog> {
                       width: AppDimensions.getWidth(context, 70),
                       height: AppDimensions.getWidth(context, 80),
                       child: Image.asset(ProjectAssets.img.imgWrong.path,height: 25, width: 25,)
-              ),
+                  ),
 
-
-
-
-                  // Expanded(
-                  //   child:
-                    StarRating(
+                  StarRating(
                       size: 50,
                       allowHalfRating: true,
                       rating: 0,
                       starCount: 3,
                     ),
-                  // ),
-
 
                   SizedBox(height: 30),
 
@@ -67,14 +56,27 @@ class WrongAnswerDialogState extends State<WrongAnswerDialog> {
                       child:
                       MainButton(
                         text: Strings.retry.tr(),
-                        color: colorButton,
+                        color: Colors.greenAccent,
+                        borderColor: Colors.indigo,
                         suffixWidget: Icon(Icons.refresh,  size: 30, color: Colors.white,),
                         onTap: widget.onRetryClick,
                       )
-
                    ),
 
 
+                  Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 25),
+                      child:
+                      MainButton(
+                        text: 'خروج',
+                        color: Colors.redAccent,
+                        borderColor: Colors.indigo,
+                        suffixWidget: Icon(Icons.logout,  size: 30, color: Colors.white,),
+                        onTap: () {
+                          context.router.popUntilRouteWithName('LevelsRoute');
+                        },
+                      )
+                   ),
                 ],
               )
           )

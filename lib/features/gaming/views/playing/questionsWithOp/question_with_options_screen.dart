@@ -1,13 +1,15 @@
 import 'dart:async';
 import 'dart:math';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:showcaseview/showcaseview.dart';
 import 'package:sign_lang_game/config/common_themes.dart';
 import 'package:sign_lang_game/config/constants.dart';
+import 'package:sign_lang_game/config/strings.dart';
 import 'package:sign_lang_game/core/data/entities/question_options.dart';
 import 'package:sign_lang_game/core/data/entities/questions.dart';
 import 'package:sign_lang_game/features/gaming/views/playing/widget/wrong_answer_dialog.dart';
@@ -63,7 +65,6 @@ class QuestionWithOptionsScreenState extends State<QuestionWithOptionsScreen> wi
     _animationController = AnimationController(vsync: this, duration: const Duration(milliseconds: 600),);
     _shakeAnimation = Tween<double>(begin: 0, end: 15)
         .chain(CurveTween(curve: Curves.elasticInOut))
-        // .chain(CurveTween(curve: Curves.elasticOut))
         .animate(_animationController);
 
    }
@@ -78,45 +79,60 @@ class QuestionWithOptionsScreenState extends State<QuestionWithOptionsScreen> wi
   Widget build(BuildContext context) {
     return Container(
           padding: const EdgeInsets.all(10),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.center,
+          child:
+          Stack(
             children: [
-              Container(
-                margin: const EdgeInsets.symmetric(horizontal: 5, vertical: 5),
-                padding: const EdgeInsets.all(10),
-                width: AppDimensions.getWidth(context, 80),
-                height: AppDimensions.getWidth(context, 80),
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    color: Colors.white),
-                child:
 
-                Center(
+              Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(10),
+                    width: AppDimensions.getWidth(context, 80),
+                    height: AppDimensions.getWidth(context, 80),
+                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), color: Colors.white),
                     child:
-                    widget.questionEntity.questionType! ==
-                        optionsQuestionTypeOne ?
-                    AppText(text: widget.questionEntity.questionDesc,
-                      size: 50,
-                      fontType: 2,
-                      color: Colors.black,) :
-                    Image.asset(widget.questionEntity.questionImg!)
 
-                ),
+
+                    Center(
+                        child:
+                        widget.questionEntity.questionType! == optionsQuestionTypeOne ?
+                        AppText(text: widget.questionEntity.questionDesc, size: 50, fontType: 2, color: Colors.black,) :
+                        Image.asset(widget.questionEntity.questionImg!)
+                    ),
+                  ),
+
+
+                  SizedBox(height: AppDimensions.getHeight(context, 10),),
+
+                  Flexible(
+                    child: GridView.count(
+                      crossAxisCount: 2,
+                      crossAxisSpacing: AppDimensions.getWidth(context, 10),
+                      mainAxisSpacing: AppDimensions.getHeight(context, 3),
+                      shrinkWrap: true,
+                      padding: EdgeInsets.symmetric(horizontal: AppDimensions.getWidth(context, 16)),
+                      children: getOptionsGrid(widget.questionEntity.optionsList!),
+                    ),
+                  ),
+                ],
               ),
+              Column(
+                mainAxisSize: MainAxisSize.max,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.start,
+                children:[
 
-              SizedBox(height: AppDimensions.getHeight(context, 5),),
+                  SizedBox(height: AppDimensions.getWidth(context, 58),),
 
-              Flexible(
-                child: GridView.count(
-                  crossAxisCount: 2,
-                  crossAxisSpacing: AppDimensions.getWidth(context, 10),
-                  mainAxisSpacing: AppDimensions.getHeight(context, 5),
-                  shrinkWrap: true,
-                  padding: EdgeInsets.symmetric(
-                      horizontal: AppDimensions.getWidth(context, 16)),
-                  children: getOptionsGrid(widget.questionEntity.optionsList!),
-                ),
+                  AppText(text: Strings.lblWhatSign.tr(), size: 18, fontType: 2, color: Colors.black,),
+
+                  SizedBox(
+                      width: 93 ,
+                      height: 144 ,
+                      child: Image.asset(ProjectAssets.img.imgKidThink.path)),
+                ]
               ),
             ],
           )
@@ -206,26 +222,24 @@ class QuestionWithOptionsScreenState extends State<QuestionWithOptionsScreen> wi
                        _optionColors[index] = Colors.yellowAccent.shade100;
                      });
                      _checkWrongAnswerCount();
-
                    });
 
                  }
           });
           },
+             child: Container(
+               padding: const EdgeInsets.all(10),
+               decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), color: _optionColors[index], boxShadow: getShadow2()),
+               child:
+               Center(
+                   child:
+                   widget.questionEntity.questionType! == optionsQuestionTypeOne ?
+                   Image.asset(entity.optionImg!) :
+                   AppText(text: entity.optionValue, size: 18, fontType: 2, color: Colors.black,)
+               ),
 
-       child: Container(
-         padding: const EdgeInsets.all(10),
-         decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), color: _optionColors[index], boxShadow: getShadow2()),
-         child:
-         Center(
-             child:
-             widget.questionEntity.questionType! == optionsQuestionTypeOne ?
-             Image.asset(entity.optionImg!) :
-             AppText(text: entity.optionValue, size: 18, fontType: 2, color: Colors.black,)
-          ),
-
-        ),
-     )
+             ),
+           )
        );
    }
 
