@@ -6,6 +6,7 @@ const int optionsQuestionTypeOne  = 1;
 const int optionsQuestionTypeTwo  = 2;
 const int signMotionQuestionType1  = 10;
 const int signMotionQuestionType2  = 20;
+const int inputQuestionType  = 100;
 
 
 

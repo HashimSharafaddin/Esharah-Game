@@ -21,9 +21,8 @@ import 'package:sign_lang_game/config/theme/gen/assets.gen.dart';
 
 
 class QuestionWithOptionsScreen extends StatefulWidget {
-
   final QuestionEntity questionEntity;
-   QuestionWithOptionsScreen({super.key, required this.questionEntity});
+  const QuestionWithOptionsScreen({super.key, required this.questionEntity});
 
   @override
   QuestionWithOptionsScreenState createState() => QuestionWithOptionsScreenState();
@@ -254,23 +253,16 @@ class QuestionWithOptionsScreenState extends State<QuestionWithOptionsScreen> wi
            return WrongAnswerDialog(
                onRetryClick: () {
                  Navigator.pop(context);
-
                  if(widget.questionEntity.questionNo != 101 && widget.questionEntity.optionsList!.isNotEmpty){
                    widget.questionEntity.optionsList!.shuffle(Random()); // Shuffle the list randomly
                  }
-
                  setState(() {});
                }
            );
          },
        );
-
        wrongCount = 0;
-
      }
-
-
-
    }
 
 }

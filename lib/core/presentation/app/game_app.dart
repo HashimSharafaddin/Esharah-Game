@@ -49,16 +49,12 @@ class MyApp extends StatelessWidget {
             localizationsDelegates: context.localizationDelegates,
             supportedLocales: context.supportedLocales,
             locale: context.locale,
-            // locale:  const Locale('ar', 'SA'),
-            // locale:  const Locale('en', 'US'),
             debugShowCheckedModeBanner: false,
             title: 'Sign Game',
             theme: AppTheme.themeData(context),
             routerDelegate: appRouter.delegate(),
             routeInformationParser: appRouter.defaultRouteParser(),
             routeInformationProvider: appRouter.routeInfoProvider(),
-            // routerConfig: _appRouter.config( ),
-
           );
       },
     );

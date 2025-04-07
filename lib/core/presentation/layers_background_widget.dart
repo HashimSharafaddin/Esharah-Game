@@ -12,18 +12,20 @@ class LayersBackgroundWidget extends StatelessWidget {
   
   @override
   Widget build(BuildContext context) {
-    return 
+    return
         Container(
-          height: AppDimensions.getHeight(context, 100),
+          // height: AppDimensions.getHeight(context, 100),
           width: AppDimensions.getWidth(context, 100),
-          child: Stack(
+          child:
+
+          Stack(
             children: [
 
               Positioned(
-                left: MediaQuery.of(context).size.width /2 ,  
-                bottom: MediaQuery.of(context).size.height,   
+                left: MediaQuery.of(context).size.width /2 ,
+                bottom: MediaQuery.of(context).size.height,
                 child: CustomPaint(
-                  size: Size(400, 200),  
+                  size: Size(400, 200),
                   painter: TopHalfCirclePainter(),
                 ),
               ),
@@ -32,11 +34,11 @@ class LayersBackgroundWidget extends StatelessWidget {
 
 
               Positioned(
-                right: 110,  
-                bottom: 0,   
+                right: 110,
+                bottom: 0,
                 // bottom: 0,
                 child: CustomPaint(
-                  size: Size(400, 200),  
+                  size: Size(400, 200),
                   painter: BottomHalfCirclePainter(),
                 ),
               ),

@@ -73,7 +73,6 @@ class GamingBloc extends Bloc<GamingEvent, GamingState> {
     if (event is UpdateNextLevelEvent) {
       await updateNextLevelEntity(database, event.currentLevelId);
       emit(NextLevelIsOpened(isOpened: true));
-      // add(LevelsScreenStarted());
     }
 
     if (event is SignMotionSuccessEvent) {

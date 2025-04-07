@@ -2,6 +2,7 @@
 
 import 'dart:async';
 import 'package:auto_route/auto_route.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -9,6 +10,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sign_lang_game/config/app_dimensions.dart';
+import 'package:sign_lang_game/config/strings.dart';
 import 'package:sign_lang_game/core/data/entities/level.dart';
 import 'package:sign_lang_game/core/data/entities/playlist.dart';
 import 'package:sign_lang_game/core/presentation/app_texts.dart';
@@ -20,7 +22,6 @@ import '../../../../../config/constants.dart';
 import '../../../../../config/theme/gen/assets.gen.dart';
 import '../../../../../core/presentation/layers_background_widget.dart';
 import '../../../../../core/presentation/main_button.dart';
-import '../../../../../core/presentation/shapes.dart';
 import 'package:showcaseview/showcaseview.dart';
 
 
@@ -36,14 +37,17 @@ class LevelsScreen extends StatefulWidget {
 class LevelsScreenState extends State<LevelsScreen> with SingleTickerProviderStateMixin {
 
    SharedPreferences preferences = GetIt.instance();
-   GlobalKey _one = GlobalKey();
+   final GlobalKey _showCaseKey = GlobalKey();
+   String uName = "";
 
 
    @override
   void initState()  {
     super.initState();
+    uName = preferences.getString(userName) ?? "";
     BlocProvider.of<LevelsBloc>(context).add(LevelsScreenStarted());
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -85,12 +89,11 @@ class LevelsScreenState extends State<LevelsScreen> with SingleTickerProviderSta
             levelList.addAll(lvlState.lvlList);
             setState(() {});
             var screenHasOpen = preferences.getBool(levelsOpened) ?? false;
-            if(!screenHasOpen) WidgetsBinding.instance.addPostFrameCallback((_) => ShowCaseWidget.of(context).startShowCase([_one]));
+            if(!screenHasOpen) WidgetsBinding.instance.addPostFrameCallback((_) => ShowCaseWidget.of(context).startShowCase([_showCaseKey]));
 
           }
         },
         builder: (context, state) {
-
 
           return
             Column(
@@ -98,16 +101,25 @@ class LevelsScreenState extends State<LevelsScreen> with SingleTickerProviderSta
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
 
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      Container(
-                        margin: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-                        padding: EdgeInsets.all(5),
-                        width: 120, height: 190,
-                        child: Image.asset(ProjectAssets.img.imgGirlSetting.path),
-                      ),
-                    ],
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal:  10, vertical: 3),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+
+
+                        AppText(text: '${Strings.welcomeBack.tr()} \n $uName' , color: Colors.black, size: 25,),
+
+                        SizedBox(width: 10,),
+
+                        Container(
+                          margin: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+                          padding: EdgeInsets.all(5),
+                          width: 120, height: 190,
+                          child: Image.asset(ProjectAssets.img.imgGirlSetting.path),
+                        ),
+                      ],
+                    ),
                   ),
 
 
@@ -121,7 +133,7 @@ class LevelsScreenState extends State<LevelsScreen> with SingleTickerProviderSta
                         return
                           index == 0 ?
                           Showcase.withWidget(
-                            key: _one,
+                            key: _showCaseKey,
                             height: AppDimensions.getHeight(context, 30),
                             width: AppDimensions.getWidth(context, 100),
                             tooltipPosition: TooltipPosition.top ,

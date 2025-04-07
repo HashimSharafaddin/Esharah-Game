@@ -27,6 +27,10 @@ class LevelsBloc extends Bloc<LevelsEvent, LevelsState> {
 
   _mapLevelEventToState(LevelsEvent event, Emitter<LevelsState> state) async {
 
+    if (event is FirstAppOpenEvent) {
+
+
+    }
     if (event is StartPlayingEvent) {
       List<LevelEntity> levelEntityList = await database.select(database.level).get();
 

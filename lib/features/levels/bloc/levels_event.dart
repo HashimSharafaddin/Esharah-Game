@@ -9,6 +9,7 @@ sealed class LevelsEvent extends Equatable {
 
 
 
+class FirstAppOpenEvent extends LevelsEvent {}
 class StartPlayingEvent extends LevelsEvent {}
 
 class LevelsScreenStarted extends LevelsEvent {}

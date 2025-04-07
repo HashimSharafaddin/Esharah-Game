@@ -13,7 +13,6 @@ class AppTheme {
       cardTheme: CardTheme(surfaceTintColor: Colors.white),
       fontFamily: 'ElMessiri', // Set the default font family here
 
-
       textSelectionTheme: const TextSelectionThemeData(
         cursorColor: colorPrimary,
         selectionHandleColor: colorPrimary,

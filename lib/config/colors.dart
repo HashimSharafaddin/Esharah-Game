@@ -24,6 +24,7 @@ const colorOrangeLight = Color(0xFFFBAD02);
 const colorYellowLight = Color(0xFFF6E37D);
 const colorDarkBlue = Color(0xFF0E5E99);
 const colorButton = Color(0xFFF1A61C);
+const colorPinkDark = Color(0xFFE8A4AF);
 
 
 // FBAD02

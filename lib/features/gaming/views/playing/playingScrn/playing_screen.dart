@@ -13,6 +13,7 @@ import 'package:sign_lang_game/core/data/entities/quiz.dart';
 import 'package:sign_lang_game/core/data/entities/stage.dart';
 import 'package:sign_lang_game/core/presentation/main_button.dart';
 import 'package:sign_lang_game/features/gaming/bloc/gaming_bloc.dart';
+import 'package:sign_lang_game/features/gaming/views/playing/questionWithInput/question_with_input_Screen.dart';
 import 'package:sign_lang_game/features/gaming/views/playing/questionsWithOp//question_with_options_screen.dart';
 import 'package:sign_lang_game/features/gaming/views/playing/signMotionScrn/screen/sign_motion_question_Screen.dart';
 import 'package:sign_lang_game/features/gaming/views/playing/widget/success_quiz_dialog.dart';
@@ -197,7 +198,8 @@ class PlayingScreenState extends State<PlayingScreen> with SingleTickerProviderS
    return
       currentQuestion!.questionType! < signMotionQuestionType1 ?
       QuestionWithOptionsScreen(questionEntity: currentQuestion!) :
-      SignMotionQuestionScreen(questionEntity: currentQuestion!);
+      (currentQuestion!.questionType! == inputQuestionType ? QuestionWithInputScreen(questionEntity: currentQuestion!) :
+      SignMotionQuestionScreen(questionEntity: currentQuestion!) );
  }
 
 

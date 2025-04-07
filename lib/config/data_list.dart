@@ -203,17 +203,21 @@ List<QuizEntity> generateQuizList() {
         quizName: 'نشاط 2',
         questionsCount: 3,
         questionsOfQuizList: [
+
           QuestionEntity(
               questionNo: 201,
               quizNo:  2,
-              correctValue: "د", questionType: optionsQuestionTypeTwo,
+              correctValue: "د",
+              questionDesc: "د",
+              questionType: optionsQuestionTypeTwo,
               isOpenFlag: 1,
               questionImg: "assets/alphabet/alpha_8.png" ,
               optionsList: [
-                QuestionOptionsEntity(questionNo: 201, optionType:   labelOption,  optionValue: "ث",   ),
+                // QuestionOptionsEntity(questionNo: 201, optionType:   labelOption,  optionValue: "ث",   ),
+                QuestionOptionsEntity(questionNo: 201, optionType:   labelOption,  optionValue: "ذ",   ),
                 QuestionOptionsEntity(questionNo: 201,  optionType:  labelOption,  optionValue: "أ", ),
                 QuestionOptionsEntity(questionNo: 201,  optionType:  labelOption,  optionValue: "د", ),
-                QuestionOptionsEntity(questionNo: 201,  optionType:  labelOption,  optionValue: "ح", ),
+                QuestionOptionsEntity(questionNo: 201,  optionType:  labelOption,  optionValue: "ج", ),
               ]
           ),
 
@@ -221,15 +225,11 @@ List<QuizEntity> generateQuizList() {
           QuestionEntity(
               questionNo: 202,
               quizNo : 2,
-              correctValue: "ذ",
-              questionType: optionsQuestionTypeOne,
-              questionDesc: "ذ",
-              optionsList: [
-                QuestionOptionsEntity(questionNo: 202,  optionType:  imageOption, optionImg: "assets/alphabet/alpha_7.png", optionValue: "ح", ),
-                QuestionOptionsEntity(questionNo: 202,  optionType:  imageOption, optionImg: "assets/alphabet/alpha_10.png", optionValue: "ر", ),
-                QuestionOptionsEntity(questionNo: 202,  optionType:  imageOption,  optionImg: "assets/alphabet/alpha_3.png",  optionValue: "ت",   ),
-                QuestionOptionsEntity(questionNo: 202,  optionType:  imageOption, optionImg: "assets/alphabet/alpha_9.png", optionValue: "ذ", ),
-              ]
+              questionImg: "assets/alphabet/alpha_6.png",
+              correctValue: "ح",
+              questionDesc: "ح",
+              questionType: inputQuestionType,
+              optionsList: []
           ),
 
 
@@ -237,11 +237,36 @@ List<QuizEntity> generateQuizList() {
               questionNo: 203,
               quizNo : 2,
               questionImg: "assets/alphabet/alpha_7.png",
-              correctValue: "ح",
-              questionDesc: "ح",
+              correctValue: "خ",
+              questionDesc: "خ",
               questionType: signMotionQuestionType2,
               optionsList: []
           ),
+
+          // QuestionEntity(
+          //     questionNo: 203,
+          //     quizNo : 2,
+          //     questionImg: "assets/alphabet/alpha_9.png",
+          //     correctValue: "ذ",
+          //     questionDesc: "ذ",
+          //     questionType: inputQuestionType,
+          //     optionsList: []
+          // ),
+          // QuestionEntity(
+          //     questionNo: 202,
+          //     quizNo : 2,
+          //     correctValue: "ذ",
+          //     questionType: optionsQuestionTypeOne,
+          //     questionDesc: "ذ",
+          //     optionsList: [
+          //       QuestionOptionsEntity(questionNo: 202,  optionType:  imageOption, optionImg: "assets/alphabet/alpha_7.png", optionValue: "ح", ),
+          //       QuestionOptionsEntity(questionNo: 202,  optionType:  imageOption, optionImg: "assets/alphabet/alpha_10.png", optionValue: "ر", ),
+          //       QuestionOptionsEntity(questionNo: 202,  optionType:  imageOption,  optionImg: "assets/alphabet/alpha_3.png",  optionValue: "ت",   ),
+          //       QuestionOptionsEntity(questionNo: 202,  optionType:  imageOption, optionImg: "assets/alphabet/alpha_9.png", optionValue: "ذ", ),
+          //     ]
+          // ),
+
+
       ]
     ),
 
@@ -251,7 +276,7 @@ List<QuizEntity> generateQuizList() {
         stageNo: 18,
         quizNo: 3,
         quizName: 'نشاط 3',
-        questionsCount: 1,
+        questionsCount: 4,
         questionsOfQuizList: [
 
           QuestionEntity(
@@ -273,9 +298,36 @@ List<QuizEntity> generateQuizList() {
           QuestionEntity(
               questionNo: 302,
               quizNo : 3,
-              questionImg: "assets/alphabet/alpha_12.png",
-              correctValue: "س",
-              questionDesc: "س",
+              questionImg: "assets/alphabet/alpha_15.png",
+              correctValue: "ض",
+              questionDesc: "ض",
+              questionType: inputQuestionType,
+              optionsList: []
+          ),
+
+
+          QuestionEntity(
+              questionNo: 303,
+              quizNo : 3,
+              correctValue: "ص",
+              questionDesc: "ص",
+              questionType: optionsQuestionTypeTwo,
+              questionImg: "assets/alphabet/alpha_14.png" ,
+              optionsList: [
+                QuestionOptionsEntity(questionNo: 303, optionType:   labelOption,  optionValue: "ث",   ),
+                QuestionOptionsEntity(questionNo: 303,  optionType:  labelOption,  optionValue: "ص", ),
+                QuestionOptionsEntity(questionNo: 303,  optionType:  labelOption,  optionValue: "ص", ),
+                QuestionOptionsEntity(questionNo: 303,  optionType:  labelOption,  optionValue: "ر", ),
+              ]
+          ),
+
+
+          QuestionEntity(
+              questionNo: 304,
+              quizNo : 3,
+              questionImg: "assets/alphabet/alpha_13.png",
+              correctValue: "ش",
+              questionDesc: "ش",
               questionType: signMotionQuestionType1,
               optionsList: []
           ),
@@ -292,21 +344,17 @@ List<QuizEntity> generateQuizList() {
         stageNo: 25,
         quizNo: 4,
         quizName: 'نشاط 4',
-        questionsCount: 3,
+        questionsCount: 4,
         questionsOfQuizList: [
+
           QuestionEntity(
-              quizNo:  4,
               questionNo: 401,
-              questionType:  optionsQuestionTypeTwo,
+              quizNo : 4,
+              questionImg: "assets/alphabet/alpha_16.png",
               correctValue: "ط",
-              questionImg: "assets/alphabet/alpha_16.png" ,
-              isOpenFlag: 1,
-              optionsList: [
-                QuestionOptionsEntity(questionNo: 401,  optionType:  labelOption,  optionValue: 'ظ', ),
-                QuestionOptionsEntity(questionNo: 401,  optionType:  labelOption,  optionValue: "ز", ),
-                QuestionOptionsEntity(questionNo: 401,  optionType:  labelOption,  optionValue: "ط", ),
-                QuestionOptionsEntity(questionNo: 401,  optionType:  labelOption,  optionValue: "ع", ),
-              ]
+              questionDesc: "ط",
+              questionType: inputQuestionType,
+              optionsList: []
           ),
 
           QuestionEntity(
@@ -320,7 +368,21 @@ List<QuizEntity> generateQuizList() {
           ),
 
           QuestionEntity(
+              quizNo : 4,
               questionNo: 403,
+              questionType: optionsQuestionTypeOne,
+              correctValue: "ق",
+              questionDesc: "ق",
+              optionsList: [
+                QuestionOptionsEntity(questionNo: 404,  optionType:  imageOption , optionImg: "assets/alphabet/alpha_22.png",  optionValue: "ك", ),
+                QuestionOptionsEntity(questionNo: 404,  optionType:  imageOption , optionImg: "assets/alphabet/alpha_21.png", optionValue: "ق", ),
+                QuestionOptionsEntity(questionNo: 404,  optionType:  imageOption , optionImg: "assets/alphabet/alpha_18.png", optionValue: "ع",   ),
+                QuestionOptionsEntity(questionNo: 404,  optionType:  imageOption , optionImg: "assets/alphabet/alpha_20.png", optionValue: "ف", ),
+              ]
+          ),
+
+          QuestionEntity(
+              questionNo: 404,
               quizNo : 4,
               questionImg: "assets/alphabet/alpha_17.png",
               correctValue: "ظ",
@@ -330,21 +392,23 @@ List<QuizEntity> generateQuizList() {
           ),
 
 
+          // QuestionEntity(
+          //     quizNo:  4,
+          //     questionNo: 401,
+          //     questionType:  optionsQuestionTypeTwo,
+          //     correctValue: "ط",
+          //     questionImg: "assets/alphabet/alpha_16.png" ,
+          //     isOpenFlag: 1,
+          //     optionsList: [
+          //       QuestionOptionsEntity(questionNo: 401,  optionType:  labelOption,  optionValue: 'ظ', ),
+          //       QuestionOptionsEntity(questionNo: 401,  optionType:  labelOption,  optionValue: "ز", ),
+          //       QuestionOptionsEntity(questionNo: 401,  optionType:  labelOption,  optionValue: "ط", ),
+          //       QuestionOptionsEntity(questionNo: 401,  optionType:  labelOption,  optionValue: "ع", ),
+          //     ]
+          // ),
 
-          QuestionEntity(
-              quizNo : 4,
-              questionNo: 404,
-              questionType: optionsQuestionTypeOne,
-              correctValue: "ق",
-              questionDesc: "ق",
-              optionsList: [
-                QuestionOptionsEntity(questionNo: 404,  optionType:  imageOption , optionImg: "assets/alphabet/alpha_7.png",  optionValue: "ح", ),
-                QuestionOptionsEntity(questionNo: 404,  optionType:  imageOption , optionImg: "assets/alphabet/alpha_21.png", optionValue: "ق", ),
-                QuestionOptionsEntity(questionNo: 404,  optionType:  imageOption , optionImg: "assets/alphabet/alpha_18.png", optionValue: "ع",   ),
-                QuestionOptionsEntity(questionNo: 404,  optionType:  imageOption , optionImg: "assets/alphabet/alpha_20.png", optionValue: "ف", ),
-              ]
-          ),
-      ]
+
+        ]
     ),
 
 /// ///////////////// /////////////////////////
@@ -353,25 +417,47 @@ List<QuizEntity> generateQuizList() {
         stageNo: 30,
         quizNo: 5,
         quizName: 'نشاط 5',
-        questionsCount: 1,
+        questionsCount: 5,
         questionsOfQuizList: [
           QuestionEntity(
             quizNo:  5,
             questionNo: 501,
             questionType:  optionsQuestionTypeTwo,
-            correctValue: 'و',
-            questionImg: "assets/alphabet/alpha_27.png" ,
+            correctValue: 'ل',
+            questionDesc: 'ل',
+            questionImg: "assets/alphabet/alpha_23.png" ,
             isOpenFlag: 1,
             optionsList: [
-              QuestionOptionsEntity(questionNo: 501,  optionType:  labelOption,  optionValue: "ع", ),
-              QuestionOptionsEntity(questionNo: 501,  optionType:  labelOption,  optionValue: 'ه', ),
-              QuestionOptionsEntity(questionNo: 501,  optionType:  labelOption,  optionValue: 'غ', ),
-              QuestionOptionsEntity(questionNo: 501,  optionType:  labelOption,  optionValue: 'و', ),
+              QuestionOptionsEntity(questionNo: 501,  optionType:  labelOption,  optionValue: "ر", ),
+              QuestionOptionsEntity(questionNo: 501,  optionType:  labelOption,  optionValue: 'ك', ),
+              QuestionOptionsEntity(questionNo: 501,  optionType:  labelOption,  optionValue: 'ق', ),
+              QuestionOptionsEntity(questionNo: 501,  optionType:  labelOption,  optionValue: 'ل', ),
             ]
         ),
 
-      ]
 
+          QuestionEntity(
+              questionNo: 502,
+              quizNo : 5,
+              questionImg: "assets/alphabet/alpha_24.png",
+              correctValue: "م",
+              questionDesc: "م",
+              questionType: signMotionQuestionType1,
+              optionsList: []
+          ),
+
+
+          QuestionEntity(
+              questionNo: 401,
+              quizNo : 4,
+              questionImg: "assets/alphabet/alpha_25.png",
+              correctValue: "ن",
+              questionDesc: "ن",
+              questionType: inputQuestionType,
+              optionsList: []
+          ),
+
+        ]
     ),
 
 /// ///////////////// /////////////////////////
@@ -380,21 +466,81 @@ List<QuizEntity> generateQuizList() {
         stageNo: 36,
         quizNo: 6,
         quizName: 'نشاط 6',
-        questionsCount: 1,
+        questionsCount: 5,
         questionsOfQuizList: [
+
           QuestionEntity(
               quizNo:  6,
               questionNo: 601,
               questionType: optionsQuestionTypeOne,
-              correctValue: 'ي',
-              questionDesc: 'ي',
+              correctValue: 'و',
+              questionDesc: 'و',
+              questionImg: "assets/alphabet/alpha_27.png" ,
+              isOpenFlag: 1,
               optionsList: [
-                QuestionOptionsEntity(questionNo: 601,  optionType:  imageOption , optionImg: "assets/alphabet/alpha_28.png", optionValue: 'ي', ),
-                QuestionOptionsEntity(questionNo: 601,  optionType:  imageOption , optionImg: "assets/alphabet/alpha_21.png", optionValue: "ق", ),
-                QuestionOptionsEntity(questionNo: 601,  optionType:  imageOption , optionImg: "assets/alphabet/alpha_26.png", optionValue: 'ه', ),
-                QuestionOptionsEntity(questionNo: 601,  optionType:  imageOption , optionImg: "assets/alphabet/alpha_30.png", optionValue: 'لا', ),
+                QuestionOptionsEntity(questionNo: 601,  optionType:  labelOption , optionValue: 'و', ),
+                QuestionOptionsEntity(questionNo: 601,  optionType:  labelOption , optionValue: "ق", ),
+                QuestionOptionsEntity(questionNo: 601,  optionType:  labelOption , optionValue: 'ه', ),
+                QuestionOptionsEntity(questionNo: 601,  optionType:  labelOption , optionValue: 'لا', ),
               ]
           ),
+
+
+          QuestionEntity(
+              questionNo: 602,
+              quizNo : 6,
+              questionImg: "assets/alphabet/alpha_28.png",
+              correctValue: "ي",
+              questionDesc: "ي",
+              questionType: signMotionQuestionType1,
+              optionsList: []
+          ),
+
+
+
+
+          QuestionEntity(
+              questionNo: 603,
+              quizNo : 6,
+              questionImg: "assets/alphabet/alpha_29.png",
+              correctValue: "ة",
+              questionDesc: "ة",
+              questionType: inputQuestionType,
+              optionsList: []
+          ),
+
+
+
+          QuestionEntity(
+              quizNo : 6,
+              questionNo: 604,
+              questionType: optionsQuestionTypeOne,
+              correctValue: "ه",
+              questionDesc: "ه",
+              optionsList: [
+                QuestionOptionsEntity(questionNo: 404,  optionType:  imageOption , optionImg: "assets/alphabet/alpha_25.png",  optionValue: "ن", ),
+                QuestionOptionsEntity(questionNo: 404,  optionType:  imageOption , optionImg: "assets/alphabet/alpha_29.png", optionValue: "ة", ),
+                QuestionOptionsEntity(questionNo: 404,  optionType:  imageOption , optionImg: "assets/alphabet/alpha_22.png", optionValue: "ك",   ),
+                QuestionOptionsEntity(questionNo: 404,  optionType:  imageOption , optionImg: "assets/alphabet/alpha_26.png", optionValue: "ه", ),
+              ]
+          ),
+
+
+
+          QuestionEntity(
+              questionNo: 605,
+              quizNo : 6,
+              questionImg: "assets/alphabet/alpha_30.png",
+              correctValue: "لا",
+              questionDesc: "لا",
+              questionType: signMotionQuestionType2,
+              optionsList: []
+          ),
+
+
+
+
+
         ]
 
     ),
