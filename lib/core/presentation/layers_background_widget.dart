@@ -8,11 +8,11 @@ class LayersBackgroundWidget extends StatelessWidget {
   final int numberOfBubbles;
   List<Color> bubbleColors = [       // Custom color list
     Colors.red.withOpacity(0.1),
-    Colors.green.withOpacity(0.25),
-    Colors.blue.withOpacity(0.15),
+    Colors.green.withOpacity(0.09),
+    Colors.blue.withOpacity(0.1),
     Colors.yellow.withOpacity(0.15),
-    Colors.orange.withOpacity(0.1),
-    Colors.purple.withOpacity(0.1),
+    Colors.orange.withOpacity(0.08),
+    Colors.purple.withOpacity(0.05),
   ];
 
   LayersBackgroundWidget({
