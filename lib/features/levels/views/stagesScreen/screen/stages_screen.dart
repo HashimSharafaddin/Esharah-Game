@@ -71,7 +71,7 @@ class StageListScreenState extends State<StageListScreen> with SingleTickerProvi
                       alignment: Alignment.center,
                       children: [
 
-                        const LayersBackgroundWidget(),
+                         LayersBackgroundWidget(),
 
                         SafeArea(child:
                         Container(

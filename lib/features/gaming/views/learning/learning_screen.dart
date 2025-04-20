@@ -90,7 +90,7 @@ class LearningScreenState extends State<LearningScreen> with SingleTickerProvide
                     alignment: Alignment.center,
                     children: [
 
-                      const LayersBackgroundWidget(),
+                       LayersBackgroundWidget(),
 
                       SafeArea(child: _pageBody(),)
                     ],);

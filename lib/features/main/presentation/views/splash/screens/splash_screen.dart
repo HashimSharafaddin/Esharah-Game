@@ -9,7 +9,6 @@ import 'package:sign_lang_game/core/presentation/layers_background_widget.dart';
 
 import '../../../../../../config/app_dimensions.dart';
 import '../../../../../../config/colors.dart';
-import '../../../../../../core/presentation/shapes.dart';
 import '../../../../../levels/bloc/levels_bloc.dart';
 import '../../../../../routes/app_router.dart';
 
@@ -26,18 +25,45 @@ class SplashScreenState extends State<SplashScreen> with SingleTickerProviderSta
 
   SharedPreferences preferences = GetIt.instance();
 
+
+  late AnimationController _controller;
+  late Animation<double> _animation;
+  final double _screenWidth = WidgetsBinding.instance.window.physicalSize.width / WidgetsBinding.instance.window.devicePixelRatio;
+  final double _widgetWidth = 100.0;
+
   @override
   void initState() {
     super.initState();
+
+    // _controller = AnimationController(
+    //   vsync: this,
+    //   duration: Duration(seconds: 5),
+    // );
+    // _animation = Tween<double>(begin: 0.0, end: _screenWidth - _widgetWidth).animate(_controller);
+    //
+    // _controller.addListener(() {
+    //   setState(() {}); // Rebuild the widget on animation updates
+    // });
+
+    // if (_controller.isCompleted) {
+    //   _controller.reverse();
+    // } else {
+    //   _controller.forward();
+    // }
+
+
     var loggedIn = preferences.getBool('isFirstLogin') ?? true;
 
     Timer(const Duration(seconds: 1), () {
+      if (!mounted) return;
+
       if(loggedIn){
         BlocProvider.of<LevelsBloc>(context).add(StartPlayingEvent());
-        AutoRouter.of(context).replaceAll([const MainRoute()]);
-       }
+        context.router.push(MainRoute());
+
+      }
       else {
-        AutoRouter.of(context).replaceAll([const LevelsRoute()]);
+         context.router.replace(LevelsRoute());
       }
     });
 
@@ -57,19 +83,23 @@ class SplashScreenState extends State<SplashScreen> with SingleTickerProviderSta
               child:
               Stack(
                 children: [
-                  const LayersBackgroundWidget(),
+
+                  LayersBackgroundWidget(),
 
                   Center(
                     child:
-
                     Container(
                       padding: EdgeInsets.all(AppDimensions.getWidth(context, 15)),
                       width: AppDimensions.getWidth(context, 100),
-                      // height: AppDimensions.getWidth(context, 80),
                       color: colorPrimary,
                       child: Image.asset(ProjectAssets.img.appLogo.path, fit: BoxFit.cover,),
                     ),
+
+
+
+
                   )
+
 
 
 
@@ -77,6 +107,7 @@ class SplashScreenState extends State<SplashScreen> with SingleTickerProviderSta
 
                 ],
               )
+
 
 
           )

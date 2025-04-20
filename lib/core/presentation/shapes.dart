@@ -46,17 +46,10 @@ class TopHalfCirclePainter extends CustomPainter {
 class BorderedCirclePainter extends CustomPainter {
    Color circleColor;
    double circleSize;
-
-
    BorderedCirclePainter({required this.circleColor, this.circleSize = 100});
 
   @override
   void paint(Canvas canvas, Size size) {
-    final Paint paint = Paint()
-      ..color = Colors.lightBlueAccent.shade100
-      ..style = PaintingStyle.fill;
-
-
 
     Paint outerCirclePaint = Paint()..color = circleColor
       ..style = PaintingStyle.stroke

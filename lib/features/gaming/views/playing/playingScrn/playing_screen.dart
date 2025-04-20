@@ -76,7 +76,7 @@ class PlayingScreenState extends State<PlayingScreen> with SingleTickerProviderS
                   Stack(
                     alignment: Alignment.center,
                     children: [
-                      const LayersBackgroundWidget(),
+                       LayersBackgroundWidget(),
                       Container(
                           alignment: Alignment.center,
                           padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),

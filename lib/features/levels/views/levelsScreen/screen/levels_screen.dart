@@ -5,6 +5,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
@@ -12,8 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sign_lang_game/config/app_dimensions.dart';
 import 'package:sign_lang_game/config/strings.dart';
 import 'package:sign_lang_game/core/data/entities/level.dart';
-import 'package:sign_lang_game/core/data/entities/playlist.dart';
-import 'package:sign_lang_game/core/presentation/app_texts.dart';
+ import 'package:sign_lang_game/core/presentation/app_texts.dart';
 import 'package:sign_lang_game/features/levels/bloc/levels_bloc.dart';
 import 'package:sign_lang_game/features/routes/app_router.dart';
 
@@ -62,7 +62,11 @@ class LevelsScreenState extends State<LevelsScreen> with SingleTickerProviderSta
               return
                 Stack(
                   children: [
-                    const LayersBackgroundWidget(),
+
+                     LayersBackgroundWidget(),
+
+                    // BubblesBackground(numberOfBubbles: 20), // The background
+
                     Container(
                         alignment: Alignment.center,
                         padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
@@ -205,8 +209,8 @@ class LevelsScreenState extends State<LevelsScreen> with SingleTickerProviderSta
                   ),
 
 
-                  Positioned(
-                    bottom: 0,
+                  Align(
+                    alignment: AlignmentDirectional(0, 0),
                     child: Container(
                         margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
                         child:
@@ -216,7 +220,8 @@ class LevelsScreenState extends State<LevelsScreen> with SingleTickerProviderSta
                           borderColor: Colors.indigo,
                           suffixWidget: Icon(Icons.logout,  size: 30, color: Colors.white,),
                           onTap: () {
-                            context.router.popUntilRouteWithName('LevelsRoute');
+                            SystemNavigator.pop();
+                            // context.router.popUntilRouteWithName('LevelsRoute');
                           },
                         )
                     ),

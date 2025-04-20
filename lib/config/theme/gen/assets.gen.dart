@@ -212,6 +212,10 @@ class $AssetsImgGen {
   AssetGenImage get imgKidThink =>
       const AssetGenImage('assets/img/imgKidThink.png');
 
+  /// File path: assets/img/imgKidWalk.gif
+  AssetGenImage get imgKidWalk =>
+      const AssetGenImage('assets/img/imgKidWalk.gif');
+
   /// File path: assets/img/imgNumbers.png
   AssetGenImage get imgNumbers =>
       const AssetGenImage('assets/img/imgNumbers.png');
@@ -221,9 +225,6 @@ class $AssetsImgGen {
 
   /// File path: assets/img/imgWrong.png
   AssetGenImage get imgWrong => const AssetGenImage('assets/img/imgWrong.png');
-
-  /// File path: assets/img/img_hi.gif
-  AssetGenImage get imgHi => const AssetGenImage('assets/img/img_hi.gif');
 
   /// File path: assets/img/kid_hi.png
   AssetGenImage get kidHi => const AssetGenImage('assets/img/kid_hi.png');
@@ -241,10 +242,10 @@ class $AssetsImgGen {
         imgKidSelfie,
         imgKidSplash,
         imgKidThink,
+        imgKidWalk,
         imgNumbers,
         imgRight,
         imgWrong,
-        imgHi,
         kidHi
       ];
 }
@@ -261,6 +262,22 @@ class $AssetsModelGen {
 
   /// List of all assets
   List<String> get values => [arabicSignLanguageModel, labels];
+}
+
+class $AssetsNumbersGen {
+  const $AssetsNumbersGen();
+
+  /// File path: assets/numbers/num_0.png
+  AssetGenImage get num0 => const AssetGenImage('assets/numbers/num_0.png');
+
+  /// File path: assets/numbers/num_1.png
+  AssetGenImage get num1 => const AssetGenImage('assets/numbers/num_1.png');
+
+  /// File path: assets/numbers/num_2.png
+  AssetGenImage get num2 => const AssetGenImage('assets/numbers/num_2.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [num0, num1, num2];
 }
 
 class $AssetsTranslationsGen {
@@ -282,6 +299,7 @@ class ProjectAssets {
   static const $AssetsAlphabetGen alphabet = $AssetsAlphabetGen();
   static const $AssetsImgGen img = $AssetsImgGen();
   static const $AssetsModelGen model = $AssetsModelGen();
+  static const $AssetsNumbersGen numbers = $AssetsNumbersGen();
   static const $AssetsTranslationsGen translations = $AssetsTranslationsGen();
 }
 

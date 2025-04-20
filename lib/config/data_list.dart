@@ -9,7 +9,7 @@ List<LevelEntity> generateLevelsList(){
   return [
     LevelEntity(levelName: 'الحروف', levelNo: 1, isOpenFlag: 1, isCurrentFlag: 1, levelImg: "assets/img/imgAlphabet.png", ),
     LevelEntity(levelName: 'الأرقام', levelNo: 2, isOpenFlag: 0, isCurrentFlag: 0, levelImg: "assets/img/imgNumbers.png", ),
-    LevelEntity(levelName: 'كلمات أخرى', levelNo: 3, isOpenFlag: 0, isCurrentFlag: 0, levelImg: "assets/img/imgNumbers.png", ),
+    // LevelEntity(levelName: 'كلمات أخرى', levelNo: 3, isOpenFlag: 0, isCurrentFlag: 0, levelImg: "assets/img/imgNumbers.png", ),
   ];
 }
 
@@ -72,16 +72,17 @@ List<StageEntity> generateStagesList(){
     StageEntity(levelId: 2, stageNo: 103, stageType: learningStageType),
     StageEntity(levelId: 2, stageNo: 104, stageType: learningStageType),
     StageEntity(levelId: 2, stageNo: 105, stageType: learningStageType),
+    StageEntity(levelId: 2, stageNo: 106, stageType: learningStageType),
 
-    StageEntity(levelId: 2, stageNo: 106, stageType: quizStageType, ),
+    StageEntity(levelId: 2, stageNo: 107, stageType: quizStageType, ),
 
-    StageEntity(levelId: 2, stageNo: 107, stageType: learningStageType),
     StageEntity(levelId: 2, stageNo: 108, stageType: learningStageType),
     StageEntity(levelId: 2, stageNo: 109, stageType: learningStageType),
     StageEntity(levelId: 2, stageNo: 110, stageType: learningStageType),
     StageEntity(levelId: 2, stageNo: 111, stageType: learningStageType),
+    StageEntity(levelId: 2, stageNo: 112, stageType: learningStageType),
 
-    StageEntity(levelId: 2, stageNo: 112, stageType: quizStageType, isLastStage: true ),
+    StageEntity(levelId: 2, stageNo: 113, stageType: quizStageType, isLastStage: true ),
 
     // third level
     StageEntity(levelId: 3, stageNo: 201, stageType: learningStageType),
@@ -133,24 +134,25 @@ List<StageEntity> generateStagesList(){
     // quiz 36
 
   //  Second Level
-    LearningEntity(stageNo: 101, learningName: '1', learningValue: '1', learningDesc: "رقم 1",   learningImg: "assets/alphabet/alpha_30.png",),
-    LearningEntity(stageNo: 102, learningName: '2', learningValue: '2', learningDesc: "رقم 2",   learningImg: "assets/alphabet/alpha_30.png",),
-    LearningEntity(stageNo: 103, learningName: '3', learningValue: '3', learningDesc: "رقم 3",   learningImg: "assets/alphabet/alpha_30.png",),
-    LearningEntity(stageNo: 104, learningName: '4', learningValue: '4', learningDesc: "رقم 4",   learningImg: "assets/alphabet/alpha_30.png",),
-    LearningEntity(stageNo: 105, learningName: '5', learningValue: '5', learningDesc: "رقم 5",   learningImg: "assets/alphabet/alpha_30.png",),
+    LearningEntity(stageNo: 101, learningName: '0', learningValue: '0', learningDesc: "صفر",     learningImg: "assets/numbers/num_0.png",),
+    LearningEntity(stageNo: 102, learningName: '1', learningValue: '1', learningDesc: "رقم 1",   learningImg: "assets/numbers/num_1.png",),
+    LearningEntity(stageNo: 103, learningName: '2', learningValue: '2', learningDesc: "رقم 2",   learningImg: "assets/numbers/num_2.png",),
+    LearningEntity(stageNo: 104, learningName: '3', learningValue: '3', learningDesc: "رقم 3",   learningImg: "assets/numbers/alpha_30.png",),
+    LearningEntity(stageNo: 105, learningName: '4', learningValue: '4', learningDesc: "رقم 4",   learningImg: "assets/numbers/alpha_30.png",),
+    LearningEntity(stageNo: 106, learningName: '5', learningValue: '5', learningDesc: "رقم 5",   learningImg: "assets/numbers/alpha_30.png",),
     // quiz 106
-    LearningEntity(stageNo: 107, learningName: '6', learningValue: '6', learningDesc: "رقم 6",   learningImg: "assets/alphabet/alpha_30.png", ),
-    LearningEntity(stageNo: 108, learningName: '7', learningValue: '7', learningDesc: "رقم 7",   learningImg: "assets/alphabet/alpha_30.png", ),
-    LearningEntity(stageNo: 109, learningName: '8', learningValue: '8', learningDesc: "رقم 8",   learningImg: "assets/alphabet/alpha_30.png", ),
-    LearningEntity(stageNo: 110, learningName: '9', learningValue: '9', learningDesc: "رقم 9",   learningImg: "assets/alphabet/alpha_30.png", ),
-    LearningEntity(stageNo: 111, learningName: '10', learningValue:'10', learningDesc:"رقم 10",   learningImg: "assets/alphabet/alpha_30.png"  ),
+    LearningEntity(stageNo: 108, learningName: '6', learningValue: '6', learningDesc: "رقم 6",   learningImg: "assets/numbers/alpha_30.png", ),
+    LearningEntity(stageNo: 109, learningName: '7', learningValue: '7', learningDesc: "رقم 7",   learningImg: "assets/numbers/alpha_30.png", ),
+    LearningEntity(stageNo: 110, learningName: '8', learningValue: '8', learningDesc: "رقم 8",   learningImg: "assets/numbers/alpha_30.png", ),
+    LearningEntity(stageNo: 111, learningName: '9', learningValue: '9', learningDesc: "رقم 9",   learningImg: "assets/numbers/alpha_30.png", ),
+    LearningEntity(stageNo: 112, learningName: '10', learningValue:'10', learningDesc:"رقم 10",  learningImg: "assets/numbers/alpha_30.png"  ),
 
   //  Third Level
-    LearningEntity(stageNo: 201, learningName: 'Word1', learningValue: 'Word1', learningDesc: 'Word1',   learningImg: "assets/alphabet/alpha_30.png",),
-    LearningEntity(stageNo: 202, learningName: 'Word2', learningValue: 'Word2', learningDesc: 'Word2',   learningImg: "assets/alphabet/alpha_30.png",),
-    LearningEntity(stageNo: 203, learningName: 'Word3', learningValue: 'Word3', learningDesc: 'Word3',   learningImg: "assets/alphabet/alpha_30.png",),
-    LearningEntity(stageNo: 204, learningName: 'Word4', learningValue: 'Word4', learningDesc: 'Word4',   learningImg: "assets/alphabet/alpha_30.png",),
-    LearningEntity(stageNo: 205, learningName: 'Word5', learningValue: 'Word5', learningDesc: 'Word5',   learningImg: "assets/alphabet/alpha_30.png",),
+  //   LearningEntity(stageNo: 201, learningName: 'Word1', learningValue: 'Word1', learningDesc: 'Word1',   learningImg: "assets/alphabet/alpha_30.png",),
+  //   LearningEntity(stageNo: 202, learningName: 'Word2', learningValue: 'Word2', learningDesc: 'Word2',   learningImg: "assets/alphabet/alpha_30.png",),
+  //   LearningEntity(stageNo: 203, learningName: 'Word3', learningValue: 'Word3', learningDesc: 'Word3',   learningImg: "assets/alphabet/alpha_30.png",),
+  //   LearningEntity(stageNo: 204, learningName: 'Word4', learningValue: 'Word4', learningDesc: 'Word4',   learningImg: "assets/alphabet/alpha_30.png",),
+  //   LearningEntity(stageNo: 205, learningName: 'Word5', learningValue: 'Word5', learningDesc: 'Word5',   learningImg: "assets/alphabet/alpha_30.png",),
     // quiz 206
 
 
@@ -546,13 +548,13 @@ List<QuizEntity> generateQuizList() {
     ),
 
     // QuizEntity(
-    //     stageNo: 106,
+    //     stageNo: 107,
     //     quizNo: 7,
     //     quizName: 'نشاط 1',
     //     questionsCount: 3),
     //
     // QuizEntity(
-    //     stageNo: 112,
+    //     stageNo: 113,
     //     quizNo: 8,
     //     quizName: 'نشاط 2',
     //     questionsCount: 3),

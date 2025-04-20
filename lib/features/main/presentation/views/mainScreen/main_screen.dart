@@ -49,7 +49,7 @@ class MainScreenState extends State<MainScreen> with SingleTickerProviderStateMi
           Stack(
             alignment: Alignment.center,
             children: [
-              const LayersBackgroundWidget(),
+               LayersBackgroundWidget(),
 
               SafeArea(
                 child:
