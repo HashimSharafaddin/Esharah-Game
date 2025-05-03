@@ -121,7 +121,7 @@ class LearningScreenState extends State<LearningScreen> with SingleTickerProvide
 
             var screenHasOpen = preferences.getBool(learningOpened) ?? false;
             if(!screenHasOpen){
-              Timer(const Duration(seconds: 2), () {
+              Timer(const Duration(seconds: 1), () {
                 WidgetsBinding.instance.addPostFrameCallback((_) => ShowCaseWidget.of(context).startShowCase([_showCaseKey]));
                 setState(() {});
               });
@@ -171,7 +171,7 @@ class LearningScreenState extends State<LearningScreen> with SingleTickerProvide
                     targetShapeBorder: CircleBorder(),
                     onTargetClick: () {
                       preferences.setBool(learningOpened, true);
-                      _goToNextStage();
+                      // _goToNextStage();
                     },
                     disposeOnTap: true,
                     blurValue: 5,

@@ -1,19 +1,17 @@
 import 'dart:async';
-import 'dart:typed_data';
 import 'dart:ui';
-
 import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:camera/camera.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart'; // Add this import
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:sign_lang_game/core/data/entities/questions.dart';
 import 'package:tflite_flutter/tflite_flutter.dart';
 import 'package:image/image.dart' as img;
@@ -56,31 +54,53 @@ class _VideoCameraScreenState extends State<VideoCameraScreen> {
   void initState()  {
     super.initState();
     _loadModel();
+    _checkCameraPermission();
     mainChannel.setMethodCallHandler(_handleMainChannelMethodCall);
     handLandmarkChannel.setMethodCallHandler(_handlePlatformMethodCall);
-    _requestCameraPermission();
-    _initCamera();
 
   }
 
+  Future<void> _checkCameraPermission() async {
+    final status = await Permission.camera.status;
+    setState(() {
+      if (status.isGranted) {
+        _permissionStatus = 'Granted';
+        _initCamera();
+      } else if (status.isDenied || status.isPermanentlyDenied) {
+        _permissionStatus = 'Denied';
+        _requestCameraPermission();
+      }
+      else {
+        _permissionStatus = 'Not Requested';
+        _requestCameraPermission();
+      }
+    });
+  }
 
   Future<void> _requestCameraPermission() async {
-
-    try {
-      await mainChannel.invokeMethod('requestCameraPermission');
-    } on PlatformException catch (e) {
-      print("Error opening Android cam view: '${e.message}'");
-    }
-    // Listen for permission result on mainChannel if needed
+    final status = await Permission.camera.request();
+    setState(() {
+      if (status.isGranted) {
+        _permissionStatus = 'Granted';
+        _initCamera();
+      }
+      else if (status.isDenied) {
+        _permissionStatus = 'Denied';
+        Navigator.of(context).pop();
+      }
+      else if (status.isPermanentlyDenied) {
+        _permissionStatus = 'Permanently Denied';
+        openAppSettings(); // Option to open app settings
+      }
+    });
   }
+
 
 
 
   @override
   void dispose() {
-
     currentScreenName = "initial";
-    // _cameraController.stopImageStream();
     _cameraController.dispose();
     _stopDetection();
     print("Camera Controller disposed");
@@ -165,22 +185,22 @@ class _VideoCameraScreenState extends State<VideoCameraScreen> {
 
             _hintWidget(),
 
-            Center(
-              child:
-              Column (
-                children:
-                [
-                  Container(
-                      decoration: BoxDecoration(border: Border.all(color: Colors.red, width: 2),),
-                      child:
-                      Text(
-                        '$_detectedSign ${(_confidence * 100).toStringAsFixed(0)}%',
-                        style: TextStyle(backgroundColor: Colors.red, color: Colors.white, fontSize: 16),
-                      ),
-                    )
-               ]
-              ),
-            ),
+            // Center(
+            //   child:
+            //   Column (
+            //     children:
+            //     [
+            //       Container(
+            //           decoration: BoxDecoration(border: Border.all(color: Colors.red, width: 2),),
+            //           child:
+            //           Text(
+            //             '$_detectedSign ${(_confidence * 100).toStringAsFixed(0)}%',
+            //             style: TextStyle(backgroundColor: Colors.red, color: Colors.white, fontSize: 16),
+            //           ),
+            //         )
+            //    ]
+            //   ),
+            // ),
 
             correctAnswerDetected ? _correctDetectionWidget() : Container()
 
@@ -266,7 +286,7 @@ class _VideoCameraScreenState extends State<VideoCameraScreen> {
   List<CameraDescription>? _cameras;
 
   Future<void> _initCamera() async {
-    // if (await Permission.camera.request().isGranted) {
+    if (await Permission.camera.request().isGranted) {
     _cameras = await availableCameras();
     if (_cameras != null && _cameras!.isNotEmpty) {
 
@@ -292,9 +312,9 @@ class _VideoCameraScreenState extends State<VideoCameraScreen> {
         print('Error initializing camera: $e');
       }
     }
-    // } else {
-    //   print('Camera permission not granted');
-    // }
+    } else {
+      print('Camera permission not granted');
+    }
   }
 
 
