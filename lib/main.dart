@@ -13,14 +13,12 @@ void main() async {
 
   await di.init();
 
-
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
       statusBarColor: colorPrimary,
       statusBarBrightness: Brightness.dark,
       statusBarIconBrightness: Brightness.dark));
 
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
-
 
   runApp(
     EasyLocalization(
@@ -32,6 +30,4 @@ void main() async {
     ),
   );
 
-
-  // runApp(const GameApp());
 }

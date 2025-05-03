@@ -186,7 +186,7 @@ class LearningScreenState extends State<LearningScreen> with SingleTickerProvide
                           width: 128, height: 200,
                           child: Image.asset(ProjectAssets.img.guidArrow1.path),
                         ),
-                        AppText(text: "click here", color: Colors.white,)
+                        AppText(text: Strings.clickHere.tr(), color: Colors.white,)
                       ],
                     ),
                     child:

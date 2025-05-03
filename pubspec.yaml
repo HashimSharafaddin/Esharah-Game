@@ -26,7 +26,6 @@ dependencies:
   flutter_rating: ^2.0.2
 
   camera:
-#  flutter_vision: ^1.1.4
   flutter_tts: ^4.0.2
   tflite_flutter:
   tflite_flutter_helper:

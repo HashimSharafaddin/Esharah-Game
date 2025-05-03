@@ -16,7 +16,7 @@ List<LevelEntity> generateLevelsList(){
 List<StageEntity> generateStagesList(){
 
   return [
-    StageEntity(levelId: 1, stageNo: 1,  isOpenFlag: 1,    stageType: learningStageType ),
+    StageEntity(levelId: 1, stageNo: 1,   stageType: learningStageType ,isOpenFlag: 1, ),
     StageEntity(levelId: 1, stageNo: 2,   stageType: learningStageType ),
     StageEntity(levelId: 1, stageNo: 3,   stageType: learningStageType ),
     StageEntity(levelId: 1, stageNo: 4,   stageType: learningStageType ),
@@ -67,29 +67,27 @@ List<StageEntity> generateStagesList(){
 
 ///////////////////////////////////////////////////////////////////////////
 
-    StageEntity(levelId: 2, stageNo: 101, stageType: learningStageType),
+    StageEntity(levelId: 2, stageNo: 101, stageType: learningStageType, isOpenFlag: 1),
     StageEntity(levelId: 2, stageNo: 102, stageType: learningStageType),
     StageEntity(levelId: 2, stageNo: 103, stageType: learningStageType),
     StageEntity(levelId: 2, stageNo: 104, stageType: learningStageType),
     StageEntity(levelId: 2, stageNo: 105, stageType: learningStageType),
-    StageEntity(levelId: 2, stageNo: 106, stageType: learningStageType),
+    StageEntity(levelId: 2, stageNo: 106, stageType: quizStageType),
 
-    StageEntity(levelId: 2, stageNo: 107, stageType: quizStageType, ),
-
+    StageEntity(levelId: 2, stageNo: 107, stageType: learningStageType, ),
     StageEntity(levelId: 2, stageNo: 108, stageType: learningStageType),
     StageEntity(levelId: 2, stageNo: 109, stageType: learningStageType),
     StageEntity(levelId: 2, stageNo: 110, stageType: learningStageType),
     StageEntity(levelId: 2, stageNo: 111, stageType: learningStageType),
-    StageEntity(levelId: 2, stageNo: 112, stageType: learningStageType),
 
-    StageEntity(levelId: 2, stageNo: 113, stageType: quizStageType, isLastStage: true ),
+    StageEntity(levelId: 2, stageNo: 112, stageType: quizStageType, isLastStage: true ),
 
     // third level
-    StageEntity(levelId: 3, stageNo: 201, stageType: learningStageType),
-    StageEntity(levelId: 3, stageNo: 202, stageType: learningStageType),
-    StageEntity(levelId: 3, stageNo: 203, stageType: learningStageType),
-    StageEntity(levelId: 3, stageNo: 204, stageType: learningStageType),
-    StageEntity(levelId: 3, stageNo: 205, stageType: learningStageType),
+    // StageEntity(levelId: 3, stageNo: 201, stageType: learningStageType),
+    // StageEntity(levelId: 3, stageNo: 202, stageType: learningStageType),
+    // StageEntity(levelId: 3, stageNo: 203, stageType: learningStageType),
+    // StageEntity(levelId: 3, stageNo: 204, stageType: learningStageType),
+    // StageEntity(levelId: 3, stageNo: 205, stageType: learningStageType),
   ];
 }
 
@@ -134,18 +132,17 @@ List<StageEntity> generateStagesList(){
     // quiz 36
 
   //  Second Level
-    LearningEntity(stageNo: 101, learningName: '0', learningValue: '0', learningDesc: "صفر",     learningImg: "assets/numbers/num_0.png",),
-    LearningEntity(stageNo: 102, learningName: '1', learningValue: '1', learningDesc: "رقم 1",   learningImg: "assets/numbers/num_1.png",),
-    LearningEntity(stageNo: 103, learningName: '2', learningValue: '2', learningDesc: "رقم 2",   learningImg: "assets/numbers/num_2.png",),
-    LearningEntity(stageNo: 104, learningName: '3', learningValue: '3', learningDesc: "رقم 3",   learningImg: "assets/numbers/alpha_30.png",),
-    LearningEntity(stageNo: 105, learningName: '4', learningValue: '4', learningDesc: "رقم 4",   learningImg: "assets/numbers/alpha_30.png",),
-    LearningEntity(stageNo: 106, learningName: '5', learningValue: '5', learningDesc: "رقم 5",   learningImg: "assets/numbers/alpha_30.png",),
-    // quiz 106
-    LearningEntity(stageNo: 108, learningName: '6', learningValue: '6', learningDesc: "رقم 6",   learningImg: "assets/numbers/alpha_30.png", ),
-    LearningEntity(stageNo: 109, learningName: '7', learningValue: '7', learningDesc: "رقم 7",   learningImg: "assets/numbers/alpha_30.png", ),
-    LearningEntity(stageNo: 110, learningName: '8', learningValue: '8', learningDesc: "رقم 8",   learningImg: "assets/numbers/alpha_30.png", ),
-    LearningEntity(stageNo: 111, learningName: '9', learningValue: '9', learningDesc: "رقم 9",   learningImg: "assets/numbers/alpha_30.png", ),
-    LearningEntity(stageNo: 112, learningName: '10', learningValue:'10', learningDesc:"رقم 10",  learningImg: "assets/numbers/alpha_30.png"  ),
+    LearningEntity(stageNo: 101, learningName: '0', learningValue: '0',  learningDesc: "صفر",     learningImg: "assets/numbers/s_00.png",),
+    LearningEntity(stageNo: 102, learningName: '1', learningValue: '1', learningDesc: "رقم 1",   learningImg: "assets/numbers/s_01.png",),
+    LearningEntity(stageNo: 103, learningName: '2', learningValue: '2', learningDesc: "رقم 2",   learningImg: "assets/numbers/s_02.png",),
+    LearningEntity(stageNo: 104, learningName: '3', learningValue: '3', learningDesc: "رقم 3",   learningImg: "assets/numbers/s_03.png",),
+    LearningEntity(stageNo: 105, learningName: '4', learningValue: '4', learningDesc: "رقم 4",   learningImg: "assets/numbers/s_04.png",),
+    // quiz 107
+    LearningEntity(stageNo: 107, learningName: '5', learningValue: '5', learningDesc: "رقم 5",   learningImg: "assets/numbers/s_05.png",),
+    LearningEntity(stageNo: 108, learningName: '6', learningValue: '6', learningDesc: "رقم 6",   learningImg: "assets/numbers/s_06.png", ),
+    LearningEntity(stageNo: 109, learningName: '7', learningValue: '7', learningDesc: "رقم 7",   learningImg: "assets/numbers/s_07.png", ),
+    LearningEntity(stageNo: 110, learningName: '8', learningValue: '8', learningDesc: "رقم 8",   learningImg: "assets/numbers/s_08.png", ),
+    LearningEntity(stageNo: 111, learningName: '9', learningValue: '9', learningDesc: "رقم 9",   learningImg: "assets/numbers/s_09.png", ),
 
   //  Third Level
   //   LearningEntity(stageNo: 201, learningName: 'Word1', learningValue: 'Word1', learningDesc: 'Word1',   learningImg: "assets/alphabet/alpha_30.png",),
@@ -547,17 +544,104 @@ List<QuizEntity> generateQuizList() {
 
     ),
 
-    // QuizEntity(
-    //     stageNo: 107,
-    //     quizNo: 7,
-    //     quizName: 'نشاط 1',
-    //     questionsCount: 3),
+    QuizEntity(
+        stageNo: 106,
+        quizNo: 7,
+        quizName: 'نشاط 1',
+        questionsCount: 3,
+        questionsOfQuizList : [
+
+          QuestionEntity(
+              quizNo:  7,
+              questionNo: 701,
+              questionImg: "assets/numbers/s_01.png",
+              correctValue: "1",
+              questionDesc: "1",
+              questionType: signMotionQuestionType1,
+              isOpenFlag: 1,
+              optionsList: []
+          ),
+
+          QuestionEntity(
+              quizNo:  7,
+              questionNo: 702,
+              questionType:  optionsQuestionTypeTwo,
+              correctValue: '2',
+              questionDesc: '2',
+              questionImg: "assets/numbers/s_02.png" ,
+              optionsList: [
+                QuestionOptionsEntity(questionNo: 501,  optionType:  labelOption,  optionValue: "4", ),
+                QuestionOptionsEntity(questionNo: 501,  optionType:  labelOption,  optionValue: '0', ),
+                QuestionOptionsEntity(questionNo: 501,  optionType:  labelOption,  optionValue: '2', ),
+                QuestionOptionsEntity(questionNo: 501,  optionType:  labelOption,  optionValue: '1', ),
+              ]
+          ),
+
+
+          QuestionEntity(
+              quizNo:  7,
+              questionNo: 703,
+              questionImg: "assets/numbers/s_03.png",
+              correctValue: "3",
+              questionDesc: "3",
+              questionType: signMotionQuestionType1,
+              optionsList: []
+          ),
+
+
+
+        ]
+    ),
     //
-    // QuizEntity(
-    //     stageNo: 113,
-    //     quizNo: 8,
-    //     quizName: 'نشاط 2',
-    //     questionsCount: 3),
+    QuizEntity(
+        stageNo: 112,
+        quizNo: 8,
+        quizName: 'نشاط 2',
+        questionsCount: 3,
+        questionsOfQuizList : [
+
+          QuestionEntity(
+              quizNo:  8,
+              questionNo: 801,
+              questionType:  optionsQuestionTypeTwo,
+              correctValue: '8',
+              questionDesc: '8',
+              questionImg: "assets/numbers/s_08.png" ,
+              isOpenFlag: 1,
+              optionsList: [
+                QuestionOptionsEntity(questionNo: 801,  optionType:  labelOption,  optionValue: "5", ),
+                QuestionOptionsEntity(questionNo: 801,  optionType:  labelOption,  optionValue: '8', ),
+                QuestionOptionsEntity(questionNo: 801,  optionType:  labelOption,  optionValue: '9', ),
+                QuestionOptionsEntity(questionNo: 801,  optionType:  labelOption,  optionValue: '3', ),
+              ]
+          ),
+
+
+          QuestionEntity(
+              quizNo:  8,
+              questionNo: 802,
+              questionImg: "assets/numbers/s_07.png",
+              correctValue: "7",
+              questionDesc: "7",
+              questionType: signMotionQuestionType1,
+              optionsList: []
+          ),
+
+
+
+          QuestionEntity(
+              quizNo:  8,
+              questionNo: 803,
+              questionImg: "assets/numbers/s_05.png",
+              correctValue: "5",
+              questionDesc: "5",
+              questionType: signMotionQuestionType1,
+              optionsList: []
+          ),
+
+
+        ]
+    ),
 
   ];
 }

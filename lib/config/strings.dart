@@ -32,6 +32,8 @@ class Strings {
   static String welcomeBack = "welcome";
   static String ok = "ok";
 
+  static String enterName = "enterName";
+
   static String onboardingTitle1 =  "onboardingTitle1";
   static String onboardingTitle2 =  "onboardingTitle2";
   static String onboardingTitle3 =  "onboardingTitle3";

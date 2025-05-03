@@ -83,7 +83,7 @@ class _QuestionWithInputScreenState extends State<QuestionWithInputScreen> {
                     child:
                     CustomInputWidget(
                       kController: signValueTextCtrl,
-                      hintText: "Enter value",
+                      hintText: Strings.enter.tr(),
                       onChanged: (value) {
                         Timer(const Duration(milliseconds: 500), () {
                           if(_formKey.currentState!.validate()){
@@ -98,7 +98,7 @@ class _QuestionWithInputScreenState extends State<QuestionWithInputScreen> {
                         FocusManager.instance.primaryFocus?.unfocus();
                         if(!_checkCorrectValue(value)){
                           _checkWrongAnswerCount();
-                          return "not Correct";
+                          return Strings.wrong.tr();
                         }
                         return null;
                         },

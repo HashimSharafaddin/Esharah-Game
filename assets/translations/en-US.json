@@ -1,15 +1,14 @@
 {
-  "hello": "Hello World!",
   "welcome": "Welcome back",
   "change_language": "Change Language",
   "arabic": "العربية",
   "english": "English",
-  "onboardingTitle1": "Welcome to",
-  "onboardingTitle2": "Snap, Analyze, and Detect",
-  "onboardingTitle3": "Learn & Protect Your Smile",
-  "onboardingBody1": "A smart, non-invasive way to detect early signs of periodontal disease using AI-powered image analysis. Keep your gums healthy effortlessly!",
-  "onboardingBody2": "Just upload a clear image of your gums, and our AI-powered model will analyze it for early signs of gum disease—no painful procedures required!",
-  "onboardingBody3": "Gain valuable insights about periodontal disease, gum health, and best oral care practices.",
+  "onboardingTitle1": "",
+  "onboardingTitle2": "",
+  "onboardingTitle3": " ",
+  "onboardingBody1":   "",
+  "onboardingBody2": "",
+  "onboardingBody3":  "",
   "enter": "Enter",
   "ok": "Ok",
   "cancel": "Cancel",
@@ -27,6 +26,8 @@
   "try": "Try",
   "click_here": "Click Here",
   "lblWhatSign": "Which sign is this?",
-  "lblMakeTheSign": "Make the correct move yourself"
+  "lblMakeTheSign": "Make the correct move yourself",
+  "enterName": "Enter Your Name"
+
 
 }

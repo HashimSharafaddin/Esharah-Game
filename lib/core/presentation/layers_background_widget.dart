@@ -7,18 +7,15 @@ class LayersBackgroundWidget extends StatelessWidget {
 
   final int numberOfBubbles;
   List<Color> bubbleColors = [       // Custom color list
-    Colors.red.withOpacity(0.1),
-    Colors.green.withOpacity(0.09),
-    Colors.blue.withOpacity(0.1),
-    Colors.yellow.withOpacity(0.15),
-    Colors.orange.withOpacity(0.08),
-    Colors.purple.withOpacity(0.05),
+    Colors.redAccent.shade100,
+    Colors.green,
+    Colors.blue,
+    Colors.yellow,
+    colorOrangeLight,
+    Colors.deepPurple,
   ];
 
-  LayersBackgroundWidget({
-    this.numberOfBubbles = 20,
-
-    super.key});
+  LayersBackgroundWidget({this.numberOfBubbles = 20, super.key});
 
   
   
@@ -27,8 +24,7 @@ class LayersBackgroundWidget extends StatelessWidget {
 
     final Random random = Random();
     final List<_Bubble> bubbles = List.generate(
-      numberOfBubbles,
-          (index) => _Bubble(random: random, colors: bubbleColors),
+      numberOfBubbles, (index) => _Bubble(random: random, colors: bubbleColors),
     );
 
     return Stack(
@@ -56,9 +52,11 @@ class _Bubble {
   _Bubble({required this.random, required List<Color> colors})
       : x = random.nextDouble(),
         y = random.nextDouble(),
-        size = random.nextDouble() * 20 + 10,
+        size = random.nextDouble() * 25 + 10,
         color = colors[random.nextInt(colors.length)]
-            .withOpacity(random.nextDouble() * 0.4 + 0.2); // Random opacity
+            .withOpacity(0.2)
+            // .withOpacity(random.nextDouble() * 0.4 + 0.2)
+  ; // Random opacity
 }
 
 
@@ -73,6 +71,13 @@ class _BubblesPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint();
+
+    for (var bubble in bubbles) {
+      paint.color = bubble.color;
+      final offsetX = bubble.x * size.width;
+      final offsetY = bubble.y * size.height;
+      canvas.drawCircle(Offset(offsetX, offsetY), bubble.size, paint);
+    }
 
     paint.color = Colors.yellow.withOpacity(0.5);
     final offsetX = 0.95 * size.width;
@@ -94,7 +99,7 @@ class _BubblesPainter extends CustomPainter {
 
 
     // top half
-    paint.color =  colorPrimary1.withOpacity(0.95);
+    paint.color =  colorPrimary1;
     final offsetX3 = 0.91 * size.width;
     final offsetY3 = 0.01 * size.height;
     canvas.drawCircle(Offset(offsetX3, offsetY3), 175, paint);
@@ -131,12 +136,7 @@ class _BubblesPainter extends CustomPainter {
     final offsetY8 = 0.6 * size.height;
     canvas.drawCircle(Offset(offsetX8, offsetY8), 55, paint);
 
-    for (var bubble in bubbles) {
-      paint.color = bubble.color;
-      final offsetX = bubble.x * size.width;
-      final offsetY = bubble.y * size.height;
-      canvas.drawCircle(Offset(offsetX, offsetY), bubble.size, paint);
-    }
+
 
   }
 

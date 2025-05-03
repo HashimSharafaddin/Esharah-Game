@@ -101,7 +101,7 @@ class LevelsScreenState extends State<LevelsScreen> with SingleTickerProviderSta
 
           return
             Column(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
 
@@ -171,7 +171,7 @@ class LevelsScreenState extends State<LevelsScreen> with SingleTickerProviderSta
                                   children: [
 
 
-                                    const AppText(text: "click here", color: Colors.white,),
+                                    AppText(text: Strings.clickHere.tr(), color: Colors.white,),
 
                                     Container(
                                       margin: EdgeInsets.symmetric(horizontal: 20),

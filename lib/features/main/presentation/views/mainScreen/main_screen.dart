@@ -67,9 +67,9 @@ class MainScreenState extends State<MainScreen> with SingleTickerProviderStateMi
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Container(
-                            margin: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+                            margin: EdgeInsets.symmetric(horizontal: 20, vertical: 10 ),
                             padding: EdgeInsets.all(5),
-                            width: AppDimensions.getWidth(context, 85),
+                            width: AppDimensions.getWidth(context, 80),
                             child: Image.asset(ProjectAssets.img.icKidSplash.path),
                           ),
                         ],
@@ -100,10 +100,10 @@ class MainScreenState extends State<MainScreen> with SingleTickerProviderStateMi
                   
                                     CustomInputWidget(
                                       kController: uNameTextCtrl,
-                                      hintText: "enter your name",
+                                      hintText: Strings.enterName.tr(),
                                       validator: (value) {
                                         if(value==null || value.isEmpty){
-                                          return "enter your name";
+                                          return Strings.enterName.tr();
                                         }
                                         return null;
                                       },
