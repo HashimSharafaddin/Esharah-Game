@@ -85,17 +85,25 @@ class _QuestionWithInputScreenState extends State<QuestionWithInputScreen> {
                       kController: signValueTextCtrl,
                       hintText: Strings.enter.tr(),
                       onChanged: (value) {
-                        Timer(const Duration(milliseconds: 500), () {
+                        Timer(const Duration(milliseconds: 400), () {
+                          FocusManager.instance.primaryFocus?.unfocus();
+
+                        });
+
+                        Timer(const Duration(milliseconds: 600), () {
                           if(_formKey.currentState!.validate()){
                           }
                         });
-            
+
                         },
                       validator: (value) {
+                        // FocusManager.instance.primaryFocus?.unfocus();
+                        //
+                        //
+
                         if(value==null || value.isEmpty)
                           return Strings.enter.tr();
 
-                        FocusManager.instance.primaryFocus?.unfocus();
                         if(!_checkCorrectValue(value)){
                           _checkWrongAnswerCount();
                           return Strings.wrong.tr();

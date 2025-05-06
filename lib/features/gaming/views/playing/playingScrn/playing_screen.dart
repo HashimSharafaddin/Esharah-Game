@@ -138,9 +138,11 @@ class PlayingScreenState extends State<PlayingScreen> with SingleTickerProviderS
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
 
+
+                      Flexible(flex: 3, child: _indicators(),),
+
                       Flexible(flex:2,child: Container(),),
 
-                      Flexible(flex: 2, child: _indicators(),),
 
                       Flexible(flex: 2,
                         child:
@@ -226,7 +228,7 @@ class PlayingScreenState extends State<PlayingScreen> with SingleTickerProviderS
          width: isSelected  ?20 :15,
          decoration: BoxDecoration(
            borderRadius: BorderRadius.circular(15),
-           color: isSelected ? colorButton : (isDone? Colors.green : textColor2),
+           color: isSelected ? colorButton : (isDone? Colors.green : Colors.white),
          ),
        ),
      );
