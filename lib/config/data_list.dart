@@ -471,7 +471,7 @@ List<QuizEntity> generateQuizList() {
           QuestionEntity(
               quizNo:  6,
               questionNo: 601,
-              questionType: optionsQuestionTypeOne,
+              questionType: optionsQuestionTypeTwo,
               correctValue: 'و',
               questionDesc: 'و',
               questionImg: "assets/alphabet/alpha_27.png" ,
@@ -517,10 +517,10 @@ List<QuizEntity> generateQuizList() {
               correctValue: "ه",
               questionDesc: "ه",
               optionsList: [
-                QuestionOptionsEntity(questionNo: 404,  optionType:  imageOption , optionImg: "assets/alphabet/alpha_25.png",  optionValue: "ن", ),
-                QuestionOptionsEntity(questionNo: 404,  optionType:  imageOption , optionImg: "assets/alphabet/alpha_29.png", optionValue: "ة", ),
-                QuestionOptionsEntity(questionNo: 404,  optionType:  imageOption , optionImg: "assets/alphabet/alpha_22.png", optionValue: "ك",   ),
-                QuestionOptionsEntity(questionNo: 404,  optionType:  imageOption , optionImg: "assets/alphabet/alpha_26.png", optionValue: "ه", ),
+                QuestionOptionsEntity(questionNo: 604,  optionType:  imageOption , optionImg: "assets/alphabet/alpha_25.png",  optionValue: "ن", ),
+                QuestionOptionsEntity(questionNo: 604,  optionType:  imageOption , optionImg: "assets/alphabet/alpha_29.png", optionValue: "ة", ),
+                QuestionOptionsEntity(questionNo: 604,  optionType:  imageOption , optionImg: "assets/alphabet/alpha_22.png", optionValue: "ك",   ),
+                QuestionOptionsEntity(questionNo: 604,  optionType:  imageOption , optionImg: "assets/alphabet/alpha_26.png", optionValue: "ه", ),
               ]
           ),
 
@@ -635,7 +635,7 @@ List<QuizEntity> generateQuizList() {
               questionImg: "assets/numbers/s_05.png",
               correctValue: "5",
               questionDesc: "5",
-              questionType: signMotionQuestionType1,
+              questionType: signMotionQuestionType2,
               optionsList: []
           ),
 
