@@ -336,10 +336,10 @@ class _VideoCameraScreenState extends State<VideoCameraScreen> {
 
   Future<void> _stopDetection() async {
     try {
-      await handLandmarkChannel.invokeMethod('stopDetection');
       setState(() {
         _isDetecting = false;
       });
+      await handLandmarkChannel.invokeMethod('stopDetection');
     } on PlatformException catch (e) {
       print("Error stopping detection: '${e.message}'");
     }
