@@ -3,11 +3,8 @@ package com.example.sign_lang_game
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Matrix
-import android.os.Build
 import android.os.SystemClock
 import android.util.Log
-import androidx.annotation.RequiresApi
-import com.google.mediapipe.tasks.vision.handlandmarker.HandLandmarker.HandLandmarkerOptions
 import androidx.camera.core.ImageProxy
 import com.google.common.annotations.VisibleForTesting
 import com.google.mediapipe.framework.image.BitmapImageBuilder
@@ -16,10 +13,15 @@ import com.google.mediapipe.tasks.core.BaseOptions
 import com.google.mediapipe.tasks.core.Delegate
 import com.google.mediapipe.tasks.vision.core.RunningMode
 import com.google.mediapipe.tasks.vision.handlandmarker.HandLandmarker
+import com.google.mediapipe.tasks.vision.handlandmarker.HandLandmarker.HandLandmarkerOptions
 import com.google.mediapipe.tasks.vision.handlandmarker.HandLandmarkerResult
+import java.io.InputStream
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
+
 
 class HandLandmarkerHelper(
     val context: Context,
@@ -127,7 +129,23 @@ class HandLandmarkerHelper(
             }
         }
 
-        baseOptionBuilder.setModelAssetPath(MP_HAND_LANDMARKER_TASK)
+
+        val assetManager = context.assets
+        val assetName = "hand_landmarker.task"  // NOT "assets/models/..."
+        val inputStream: InputStream = assetManager.open(assetName)
+        val modelBytes = inputStream.readBytes()
+//        inputStream.close()
+
+        val modelBuffer = ByteBuffer.allocateDirect(modelBytes.size)
+        modelBuffer.order(ByteOrder.nativeOrder())
+        modelBuffer.put(modelBytes)
+        modelBuffer.rewind()
+
+        baseOptionBuilder.setModelAssetBuffer(modelBuffer)
+
+
+
+//        baseOptionBuilder.setModelAssetPath(MP_HAND_LANDMARKER_TASK)
 
         // Check if runningMode is consistent with handLandmarkerHelperListener
         when (runningMode) {
@@ -148,7 +166,7 @@ class HandLandmarkerHelper(
             // Create an option builder with base options and specific
             // options only use for Hand Landmarker.
             val optionsBuilder =
-                HandLandmarker.HandLandmarkerOptions.builder()
+                HandLandmarkerOptions.builder()
                     .setBaseOptions(baseOptions)
                     .setMinHandDetectionConfidence(minHandDetectionConfidence)
                     .setMinTrackingConfidence(minHandTrackingConfidence)
