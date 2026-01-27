@@ -34,13 +34,6 @@ class Strings {
 
   static String enterName = "enterName";
 
-  static String onboardingTitle1 =  "onboardingTitle1";
-  static String onboardingTitle2 =  "onboardingTitle2";
-  static String onboardingTitle3 =  "onboardingTitle3";
-  static String onboardingBody1 =  "onboardingBody1" ;
-  static String onboardingBody2 =  "onboardingBody2" ;
-  static String onboardingBody3 =  "onboardingBody3" ;
-
 
 
 

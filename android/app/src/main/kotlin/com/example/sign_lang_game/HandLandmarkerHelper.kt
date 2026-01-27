@@ -57,47 +57,7 @@ class HandLandmarkerHelper(
         fun onError(error: String)
     }
 
-//    private fun setupHandLandmarker() {
-//        val baseOptionsBuilder = BaseOptions.builder().setModelAssetPath("hand_landmarker.task")
-//
-//
-//        val optionsBuilder = HandLandmarkerOptions.builder()
-//            .setBaseOptions(baseOptionsBuilder.build())
-//            .setNumHands(maxNumHands)
-//            .setMinHandDetectionConfidence(minHandDetectionConfidence)
-//            .setMinTrackingConfidence(minHandTrackingConfidence)
-//            .setMinHandPresenceConfidence(minHandPresenceConfidence)
-//            .setRunningMode(runningMode)
-//
-//        if (runningMode == RunningMode.LIVE_STREAM) {
-//            optionsBuilder.setResultListener { result, input ->
-//                this.resultListener?.onResults(result, input)
-//            }
-//        }
-//
-//        try {
-//            handLandmarker = HandLandmarker.createFromOptions(context, optionsBuilder.build())
-//        } catch (e: IllegalStateException) {
-//            resultListener?.onError("MediaPipe failed to load the task with error: ${e.message}")
-//        }
-//    }
-//
-//
-//
-//    @RequiresApi(Build.VERSION_CODES.LOLLIPOP)
-//    fun detectLiveStream(imageProxy: ImageProxy, currentTimeMillis: Long) {
-//        if (handLandmarker == null) return
-//
-//        val frameTime = System.currentTimeMillis()
-//        backgroundExecutor.execute {
-//            val bitmap = imageProxy.toBitmap()
-//            val rotationDegrees = imageProxy.imageInfo.rotationDegrees
-//            val mpImage = BitmapImageBuilder(bitmap).build()
-//
-//            handLandmarker?.detectAsync(mpImage, frameTime)
-//            imageProxy.close()
-//        }
-//    }
+
 
 
     fun close() {
@@ -288,8 +248,6 @@ class HandLandmarkerHelper(
 
     companion object {
         const val TAG = "HandLandmarkerHelper"
-        private const val MP_HAND_LANDMARKER_TASK = "hand_landmarker.task"
-
         const val DELEGATE_CPU = 0
         const val DELEGATE_GPU = 1
         const val DEFAULT_HAND_DETECTION_CONFIDENCE = 0.5F
