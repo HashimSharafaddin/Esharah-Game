@@ -221,37 +221,37 @@ lib/
 ## 📱 Screenshots
 
 <p align="center">
-  <img src="screenshots/1.jpg" width="280" alt="Splash Screen" />
-  <img src="screenshots/2.jpg" width="280" alt="Main Menu" />
-  <img src="screenshots/3.jpg" width="280" alt="Level Selection" />
+  <img src="screenshots/1.png" width="280" alt="Splash Screen" />
+  <img src="screenshots/2.png" width="280" alt="Main Menu" />
+  <img src="screenshots/3.png" width="280" alt="Level Selection" />
 </p>
 <p align="center">
   <em>1. Splash Screen · 2. Main Menu · 3. Level Selection</em>
 </p>
 
 <p align="center">
-  <img src="screenshots/4.jpg" width="280" alt="Stage Selection" />
-  <img src="screenshots/5.jpg" width="280" alt="Learning Screen" />
-  <img src="screenshots/6.jpg" width="280" alt="Quiz Screen" />
+  <img src="screenshots/4.png" width="280" alt="Stage Selection" />
+  <img src="screenshots/5.png" width="280" alt="Learning Screen" />
+  <img src="screenshots/6.png" width="280" alt="Quiz Screen" />
 </p>
 <p align="center">
   <em>4. Stage Selection · 5. Learning Screen · 6. Quiz Screen</em>
 </p>
 
 <p align="center">
-  <img src="screenshots/7.jpg" width="280" alt="Text Input Quiz" />
-  <img src="screenshots/8.jpg" width="280" alt="Sign Detection" />
-  <img src="screenshots/9.jpg" width="280" alt="Success Dialog" />
+  <img src="screenshots/7.png" width="280" alt="Text Input Quiz" />
+  <img src="screenshots/8.png" width="280" alt="Sign Detection" />
+  <img src="screenshots/9.png" width="280" alt="Success Dialog" />
 </p>
 <p align="center">
   <em>7. Text Input Quiz · 8. Sign Detection · 9. Success Dialog</em>
 </p>
 
 <p align="center">
-  <img src="screenshots/10.jpg" width="280" alt="Progress Tracking" />
-  <img src="screenshots/11.jpg" width="280" alt="Settings" />
-  <img src="screenshots/12.jpg" width="280" alt="Onboarding" />
-  <img src="screenshots/13.jpg" width="280" alt="Achievement" />
+  <img src="screenshots/10.png" width="280" alt="Progress Tracking" />
+  <img src="screenshots/11.png" width="280" alt="Settings" />
+  <img src="screenshots/12.png" width="280" alt="Onboarding" />
+  <img src="screenshots/13.png" width="280" alt="Achievement" />
 </p>
 <p align="center">
   <em>10. Progress Tracking · 11. Settings · 12. Onboarding · 13. Achievement</em>
